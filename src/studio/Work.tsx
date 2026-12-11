@@ -44,7 +44,7 @@ export function SourceLinks({ project }: { project: Project }) {
   );
 }
 
-function InlineCase({ id }: { id: ProjectId }) {
+export function InlineCase({ id }: { id: ProjectId }) {
   const project = getProject(id);
   return (
     <details className="case-fallback">

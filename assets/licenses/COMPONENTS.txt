@@ -36,3 +36,7 @@ official packages; their package licenses apply. Font licenses are in assets/fon
 
 Complete runtime package notices, including Three.js and the precomputed room
 environment, are in RUNTIME.txt in this same directory.
+
+The Electric Index workbench uses Matter.js, Copyright (c) Liam Brummitt and
+contributors. Complete MIT notice: MATTER.txt. Bricolage Grotesque's OFL notice
+is included with the self-hosted font in assets/fonts/BRICOLAGE-LICENSE.txt.

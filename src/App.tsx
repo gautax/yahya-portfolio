@@ -11,12 +11,15 @@ import {
 import { isProjectId, type ProjectId } from "./data/types.ts";
 import { useMediaQuery } from "./hooks/useMediaQuery.ts";
 import { explorerReducer, initialExplorerState } from "./state/explorer.ts";
-import { Header, Hero } from "./studio/Hero.tsx";
-import { CaseStudy, Work } from "./studio/Work.tsx";
+import { Header } from "./field/Header.tsx";
+import { CaseStudy } from "./studio/Work.tsx";
+import { Hero } from "./field/Hero.tsx";
+import { Work } from "./field/Work.tsx";
 
 export function App() {
   const [enhanced, setEnhanced] = useState(false);
   const [open, setOpen] = useState<ProjectId | null>(null);
+  const [xray, setXray] = useState(false);
   const [state, dispatch] = useReducer(explorerReducer, initialExplorerState);
   const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
   const opener = useRef<HTMLElement | null>(null);
@@ -97,14 +100,16 @@ export function App() {
         <Hero
           enhanced={enhanced}
           reduced={reduced}
-          inactive={open !== null}
+          xray={xray}
+          onXray={() => setXray(!xray)}
           onProjectNavigate={navigate}
         />
         <Work
           state={state}
           dispatch={dispatch}
-          enhanced={enhanced}
           reduced={reduced}
+          xray={xray}
+          onXray={() => setXray(!xray)}
           onProjectNavigate={navigate}
         />
         <Capabilities onProjectNavigate={navigate} />

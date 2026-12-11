@@ -165,7 +165,7 @@ test('base path, canonical public URL and repository identity remain unchanged',
 test('migration remains a static frontend with pinned tools and no backend dependencies', () => {
   assert.equal(pkg.name, 'yahya-portfolio');
   assert.equal(pkg.private, true);
-  assert.deepEqual(pkg.dependencies, { motion: '15.0.2', react: '19.3.1', 'react-dom': '19.3.1', three: '0.187.0' });
+  assert.deepEqual(pkg.dependencies, { 'matter-js': '0.20.0', motion: '15.0.2', react: '19.3.1', 'react-dom': '19.3.1', three: '0.187.0' });
   assert.deepEqual(pkg.optionalDependencies ?? {}, {});
   assert.equal(pkg.devDependencies.vite, '8.4.2');
   assert.equal(pkg.devDependencies.typescript, '7.0.2');

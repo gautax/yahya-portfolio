@@ -1,6 +1,29 @@
 # Portfolio Transformation Progress
 
-## Lab / Studio Redesign (Current)
+## Electric Index (Current)
+
+Owner rejected the metallic/serif direction and delegated full creative control.
+
+- [x] Protect Aperture Lab with tag baseline/aperture-lab; branch design/electric-index.
+- [x] Replace the visual world with Bricolage/Manrope, a bright contact sheet and six source-based project prints.
+- [x] Implement shared X-ray reveals and curved project-stage connections.
+- [x] Build a lazy-loaded Matter.js workbench with dragging, keyboard, pause, reset and real case links.
+- [x] Preserve all professional information, project facts, links, original asset bytes, Pages URL and approval guard.
+- [x] Strict types, 20 unit/deployment/preservation tests and static build pass.
+- [x] Frozen production QA: 101 passed, 0 failed, 70 screenshots, six widths; modal axe checks also clean.
+- [x] Fresh final audits: mobile 99/100/100/100, desktop 100/100/100/100; full npm audit clean.
+- [x] Finalize 70 screenshots, review gallery, design/run/delivery documentation.
+- [x] Save the local Git checkpoint on design/electric-index. No push or deployment.
+
+Final run: 2026-12-11T20-35-46-662Z-qa. No executable source, asset,
+configuration or test changes after acceptance. Current delivery:
+docs/ELECTRIC-INDEX.md. Local review: qa/artifacts/electric-index/review/index.html.
+
+Preview: http://127.0.0.1:4173/yahya-portfolio/. Current source: src/field.
+Current browser suite: tests/field-qa.cjs. Previous suites are historical.
+No public deployment or push is authorized.
+
+## Lab / Studio Redesign (Previous)
 
 The owner rejected the prior visual direction. Replace the complete visual
 experience, preserving factual content/functionality and Pages compatibility.

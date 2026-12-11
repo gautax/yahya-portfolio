@@ -13,16 +13,18 @@
     "check": "npm run typecheck && npm test",
     "build": "node scripts/build.mjs",
     "preview": "vite preview --host 127.0.0.1",
-    "test:e2e": "node tests/studio-qa.cjs",
+    "test:e2e": "node tests/field-qa.cjs",
     "verify:dist": "node scripts/verify-dist.mjs"
   },
   "dependencies": {
+    "matter-js": "0.20.0",
     "motion": "15.0.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "three": "0.187.0"
   },
   "devDependencies": {
+    "@types/matter-js": "0.20.2",
     "@types/node": "24.19.5",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",

@@ -39,22 +39,8 @@ export function Brand() {
   return (
     <>
       <svg className="brand-symbol" viewBox="0 0 40 40" aria-hidden="true">
-        <g fill="none" stroke="currentColor" strokeWidth="2">
-          <ellipse
-            cx="20"
-            cy="20"
-            rx="16"
-            ry="7"
-            transform="rotate(-32 20 20)"
-          />
-          <ellipse
-            cx="20"
-            cy="20"
-            rx="16"
-            ry="7"
-            transform="rotate(32 20 20)"
-          />
-          <path d="M20 4v32" />
+        <g fill="none" stroke="currentColor" strokeWidth="6">
+          <path d="M20 1v38M3.5 10.5l33 19M3.5 29.5l33-19" />
         </g>
       </svg>
       <span>Yahya Menkari</span>

@@ -1,5 +1,9 @@
 # Aperture Lab / Delivery
 
+> Historical. The owner rejected this visual direction; Electric Index now
+> replaces it. Use [current delivery](ELECTRIC-INDEX.md), [Design](../DESIGN.md)
+> and [README](../README.md). All metrics below belong to the previous build.
+
 ## Result
 
 A complete replacement of the Systems Atlas presentation. Selected Aperture

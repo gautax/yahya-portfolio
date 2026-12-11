@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { ProjectId } from '../data/types.ts';
 import { assetUrl } from '../lib/urls.ts';
 import { Icon } from './Icon.tsx';
-import { Brand } from '../studio/Hero.tsx';
+import { Brand } from '../field/Header.tsx';
 import { ProjectLink, type ProjectNavigate } from './ProjectLink.tsx';
 
 interface ProjectNavigationProps {

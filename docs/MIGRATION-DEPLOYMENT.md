@@ -7,8 +7,9 @@ not grant that approval. Do not dispatch it, publish, push, modify repository
 settings, or request tokens as part of preparing or testing this migration.
 The supplied workspace originally had no Git metadata. The owner subsequently
 requested protection with Git: local commit `5c492c6` and tag
-`baseline/systems-atlas-react` preserve the incumbent; redesign work is on
-`design/lab-studio`. No remote is configured and nothing was pushed. This local
+`baseline/systems-atlas-react` preserve the original incumbent. Aperture Lab is
+protected at `1c3c217` (`baseline/aperture-lab`); current redesign work is on
+`design/electric-index`. No remote is configured and nothing was pushed. This local
 backup is not a remote checkout or authorization to deploy.
 
 The repository remains `gautax/yahya-portfolio`. The existing public URL remains
