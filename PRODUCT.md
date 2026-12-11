@@ -8,12 +8,13 @@ CVs and all contacts. Never invent users, clinical results or business impact.
 
 The owner rejected Systems Atlas as dashboard-like, then Aperture Lab as dated.
 They have now given full autonomous creative control. Electric Index replaces
-both visual directions: expressive, work-first, tactile and playful, with an
-X-ray view of the engineering and an optional physical workbench. Primary
+both visual directions: expressive, work-first, tactile and playful. The owner
+likes this identity and requests a scoped refinement: remove X-ray, put the
+physical cards directly on the homepage and add a quiet React Bits background.
+Do not redesign the established world again. Primary
 acceptance remains visual quality and an engaging experience, not feature count.
 
-The earlier three concepts are archived; the latest request delegates creative
-judgment rather than asking for another selection round. Inspect actual desktop
+The earlier three concepts are archived. Inspect actual desktop
 and mobile renders and refine autonomously. The signature interaction must
 connect to the real work rather than decorate it.
 Use existing source data and real assets; distinguish interface studies and
@@ -24,4 +25,5 @@ React/Vite/TypeScript and static prerendering remain. Free GitHub Pages,
 No paid services, credentials, backend, push or public deployment.
 
 Recovery: 5c492c6 (baseline/systems-atlas-react), 1c3c217 (baseline/aperture-lab).
-Work branch: design/electric-index. Original images/PDFs stay byte-identical.
+Liked version: 0fba9c9 (baseline/electric-index). Work branch:
+refine/inline-projects. Original images/PDFs stay byte-identical.

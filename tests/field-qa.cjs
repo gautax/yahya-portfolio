@@ -271,129 +271,133 @@ async function diagnostics(test) {
       },
     );
     await check(
-      `${width}: project reel, X-ray state, source-bound architectures and no hover replacement`,
+      `${width}: six inline project cards, no Play gate or X-ray, readable bounded layout`,
       async () => {
-        assert.equal(await page.locator(".reel-project").count(), 6);
-        assert.ok(
-          await page
-            .locator(".project-reel")
-            .evaluate((n) => n.scrollWidth > n.clientWidth),
+        const stage = page.locator("#workbench");
+        await stage.scrollIntoViewIfNeeded();
+        await page.waitForFunction(
+          () =>
+            document.querySelector("#workbench").dataset.physicsReady ===
+            "true",
         );
-        const toggle = page.locator(".perspective-toggle").first();
-        await toggle.click();
-        assert.equal(await toggle.getAttribute("aria-pressed"), "true");
-        assert.equal(await page.locator(".project-poster.is-xray").count(), 12);
-        for (const [id, p] of Object.entries(projects)) {
-          const system = page.locator(`.gallery-${id} .poster-system`);
-          for (const stage of p.flow)
-            assert.ok((await system.textContent()).includes(stage));
-        }
-        await page.locator(".reel-project").first().hover();
-        assert.equal(await toggle.getAttribute("aria-pressed"), "true");
-        await page.waitForTimeout(800);
-        await shot(page, `xray-${width}`);
-        await toggle.click();
-        assert.equal(await page.locator(".project-poster.is-xray").count(), 0);
-        if (width > 600) {
-          await page
-            .getByRole("button", { name: "Next projects", exact: true })
-            .click();
-          await page.waitForFunction(
-            () => document.querySelector(".project-reel").scrollLeft > 80,
-          );
-          await page
-            .getByRole("button", { name: "Previous projects", exact: true })
-            .click();
-        }
-        await page.locator(".project-reel").evaluate((n) => {
-          n.scrollLeft = 0;
-        });
-        const box = await page.locator(".reel-project").first().boundingBox();
-        await page.mouse.move(
-          box.x + box.width * 0.7,
-          box.y + box.height * 0.4,
-        );
-        await page.mouse.down();
-        await page.mouse.move(
-          box.x + box.width * 0.7 - 85,
-          box.y + box.height * 0.4,
-          { steps: 10 },
-        );
-        await page.mouse.up();
+        assert.equal(await page.locator(".workbench-card").count(), 6);
         assert.equal(
-          await page.locator("#case-study").isVisible(),
-          false,
-          "Reel dragging must not open a case",
+          await page
+            .locator(
+              "dialog#workbench,.perspective-toggle,.project-reel,.play-launch",
+            )
+            .count(),
+          0,
         );
-        await page.locator(".project-reel").evaluate((n) => {
-          n.scrollLeft = 0;
-        });
+        assert.equal(
+          await page.getByRole("button", { name: "Play", exact: true }).count(),
+          0,
+        );
         await page
-          .locator('.reel-project[data-project-link="outreach"]')
-          .focus();
+          .getByRole("button", { name: "Pause motion", exact: true })
+          .click();
+        await page
+          .getByRole("button", { name: "Reset arrangement", exact: true })
+          .click();
+        await page.waitForTimeout(120);
+        const positions = await stage.evaluate((host) => {
+          const outer = host.getBoundingClientRect();
+          return [...host.querySelectorAll(".workbench-card")].map((n) => {
+            const b = n.getBoundingClientRect();
+            return {
+              left: b.left - outer.left,
+              top: b.top - outer.top,
+              right: b.right - outer.left,
+              bottom: b.bottom - outer.top,
+            };
+          });
+        });
+        for (const b of positions)
+          assert.ok(
+            b.left >= 0 &&
+              b.top >= 0 &&
+              b.right <= (await stage.evaluate((n) => n.clientWidth)) + 1 &&
+              b.bottom <= (await stage.evaluate((n) => n.clientHeight)) + 1,
+            JSON.stringify(b),
+          );
+        for (let i = 0; i < positions.length; i++)
+          for (let j = i + 1; j < positions.length; j++) {
+            const a = positions[i],
+              b = positions[j];
+            assert.ok(
+              a.right <= b.left ||
+                a.left >= b.right ||
+                a.bottom <= b.top ||
+                a.top >= b.bottom,
+              "Cards overlap at rest",
+            );
+          }
+        await shot(page, `inline-cards-${width}`, "#workbench");
+        await page.locator('#workbench [data-project-link="outreach"]').focus();
         await page.keyboard.press("Enter");
         await page.locator("#case-study[open]").waitFor();
         assert.equal(
           await page.locator("#project-title").textContent(),
           projects.outreach.title,
         );
+        await page.waitForTimeout(80);
+        assert.equal(
+          await stage.getAttribute("data-physics-state"),
+          "suspended",
+        );
         await close(page);
+        assert.ok(
+          await page.evaluate(
+            () => !!document.activeElement.closest("#workbench"),
+          ),
+        );
       },
     );
     if ([390, 1440].includes(width))
       await check(
-        `${width}: physical workbench moves, pauses, resets, drags, supports keyboard and opens real cases`,
+        `${width}: inline physics, pause/reset, keyboard, mouse drag and case navigation`,
         async () => {
-          await page.getByRole("button", { name: "Play", exact: true }).click();
-          await page.locator("#workbench[open]").waitFor();
-          const cards = page.locator("[data-physics-project]");
-          assert.equal(await cards.count(), 6);
-          const initial = await cards.first().getAttribute("style");
-          await page.waitForTimeout(300);
-          assert.notEqual(await cards.first().getAttribute("style"), initial);
+          const stage = page.locator("#workbench"),
+            card = page.locator("[data-physics-project]").first();
+          await stage.scrollIntoViewIfNeeded();
           await page
-            .getByRole("button", { name: "Pause physics", exact: true })
+            .getByRole("button", { name: "Resume motion", exact: true })
             .click();
-          await page.waitForTimeout(100);
-          const paused = await cards.first().getAttribute("style");
+          const initial = await card.getAttribute("style");
+          await page.waitForTimeout(140);
+          assert.notEqual(await card.getAttribute("style"), initial);
+          await page
+            .getByRole("button", { name: "Pause motion", exact: true })
+            .click();
+          await page.waitForTimeout(80);
+          const stopped = await card.getAttribute("style");
           await page.waitForTimeout(180);
-          assert.equal(await cards.first().getAttribute("style"), paused);
+          assert.equal(await card.getAttribute("style"), stopped);
           await page
             .getByRole("button", { name: "Reset arrangement", exact: true })
             .click();
-          await page.waitForTimeout(100);
-          await shot(page, `workbench-${width}`);
-          await cards.first().focus();
-          const original = await cards.first().getAttribute("style");
+          await card.focus();
+          const beforeKey = await card.getAttribute("style");
           await page.keyboard.press("ArrowDown");
-          await page.waitForTimeout(100);
-          assert.notEqual(await cards.first().getAttribute("style"), original);
-          const box = await cards.first().boundingBox();
-          const beforeDrag = await cards.first().getAttribute("style");
+          await page.waitForTimeout(70);
+          assert.notEqual(await card.getAttribute("style"), beforeKey);
+          const box = await card.boundingBox(),
+            beforeDrag = await card.getAttribute("style");
           await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
           await page.mouse.down();
           await page.mouse.move(
-            box.x + box.width / 2 + 55,
+            box.x + box.width / 2 + 45,
             box.y + box.height / 2 + 15,
             { steps: 14 },
           );
           await page.mouse.up();
-          await page.waitForTimeout(100);
-          assert.notEqual(
-            await cards.first().getAttribute("style"),
-            beforeDrag,
-          );
-          await page.keyboard.press("Escape");
-          await page.locator("#workbench").waitFor({ state: "detached" });
+          await page.waitForTimeout(80);
+          assert.notEqual(await card.getAttribute("style"), beforeDrag);
           assert.equal(
-            await page.evaluate(() => document.activeElement.className),
-            "play-launch",
+            await page.locator("#case-study").isVisible(),
+            false,
+            "Dragging must not open a case",
           );
-          await page.getByRole("button", { name: "Play", exact: true }).click();
-          await page.locator("#workbench[open]").waitFor();
-          await page
-            .getByRole("button", { name: "Pause physics", exact: true })
-            .click();
           await page
             .getByRole("button", { name: "Reset arrangement", exact: true })
             .click();
@@ -405,8 +409,15 @@ async function diagnostics(test) {
             await page.locator("#project-title").textContent(),
             projects.weather.title,
           );
-          assert.equal(await page.locator("#workbench").count(), 0);
+          assert.equal(await page.locator("#workbench").count(), 1);
           await close(page);
+          await page.locator("#contact").scrollIntoViewIfNeeded();
+          await page.waitForTimeout(150);
+          assert.equal(
+            await stage.getAttribute("data-physics-state"),
+            "suspended",
+          );
+          await stage.scrollIntoViewIfNeeded();
         },
       );
     await page.mouse.move(1, 1);
@@ -671,39 +682,36 @@ async function diagnostics(test) {
     await check(
       `${width}: reduced motion is static without disabling meaningful selection`,
       async () => {
-        const poster = page.locator(".reel-project .project-poster").first();
-        const a = await poster.screenshot();
-        await page.waitForTimeout(200);
-        assert.equal(hash(a), hash(await poster.screenshot()));
-        await page.locator(".perspective-toggle").first().click();
-        assert.equal(await page.locator(".project-poster.is-xray").count(), 12);
-        await page.getByRole("button", { name: "Play", exact: true }).click();
-        await page.locator("#workbench[open]").waitFor();
+        const stage = page.locator("#workbench");
+        await stage.scrollIntoViewIfNeeded();
+        await page.waitForFunction(
+          () =>
+            document.querySelector("#workbench").dataset.physicsReady ===
+            "true",
+        );
         assert.ok(
           await page
-            .getByRole("button", { name: "Resume physics", exact: true })
+            .getByRole("button", { name: "Resume motion", exact: true })
             .isVisible(),
         );
+        assert.equal(await page.locator(".ambient-grid canvas").count(), 0);
         const card = page.locator("[data-physics-project]").first();
-        await page.waitForTimeout(100);
         const transform = await card.getAttribute("style");
         await page.waitForTimeout(250);
         assert.equal(await card.getAttribute("style"), transform);
         await page
-          .getByRole("button", { name: "Resume physics", exact: true })
+          .getByRole("button", { name: "Resume motion", exact: true })
           .click();
-        await page.waitForTimeout(160);
-        assert.notEqual(
-          await card.getAttribute("style"),
-          transform,
-          "Explicit resume must opt into movement even when reduced motion defaults to paused",
-        );
+        await page.waitForTimeout(140);
+        assert.notEqual(await card.getAttribute("style"), transform);
         await page
-          .getByRole("button", { name: "Pause physics", exact: true })
+          .getByRole("button", { name: "Pause motion", exact: true })
           .click();
-        await page
-          .getByRole("button", { name: "Close workbench", exact: true })
-          .click();
+        await card.focus();
+        const beforeKey = await card.getAttribute("style");
+        await page.keyboard.press("ArrowDown");
+        await page.waitForTimeout(80);
+        assert.notEqual(await card.getAttribute("style"), beforeKey);
         await shot(page, `reduced-${width}`);
       },
     );
@@ -724,9 +732,9 @@ async function diagnostics(test) {
       await check(
         `${width}: ${type} preserves a real poster, content and source access`,
         async () => {
-          assert.equal(await test.page.locator(".project-poster").count(), 12);
+          assert.equal(await test.page.locator(".project-poster").count(), 6);
           const artwork = test.page
-            .locator(".reel-project .art-workflow-image")
+            .locator("#workbench .art-workflow-image")
             .first();
           await artwork.scrollIntoViewIfNeeded();
           assert.ok(
@@ -760,16 +768,206 @@ async function diagnostics(test) {
     }
   }
   await check(
-    "Touch workbench uses the same complete project navigation",
+    "Real touch swipes scroll the page; grip drag and project links remain usable",
     async () => {
-      const test = await newPage(390, { isMobile: true, hasTouch: true });
-      await boot(test.page);
-      await test.page.getByRole("button", { name: "Play", exact: true }).tap();
-      await test.page.locator("#workbench[open]").waitFor();
-      await test.page
-        .getByRole("button", { name: "Close workbench", exact: true })
-        .tap();
-      await test.page.locator("#workbench").waitFor({ state: "detached" });
+      const test = await newPage(390, {
+        isMobile: true,
+        hasTouch: true,
+        reducedMotion: "reduce",
+      });
+      const { page } = test;
+      await boot(page);
+      await page.waitForFunction(
+        () =>
+          document.querySelector("#workbench").dataset.physicsReady === "true",
+      );
+      const session = await page.context().newCDPSession(page);
+      await page.evaluate(() => scrollTo({ top: 280, behavior: "instant" }));
+      const card = page.locator("[data-physics-project]").first();
+      const b = await card.boundingBox();
+      const beforeScroll = await page.evaluate(() => scrollY);
+      const x = b.x + b.width / 2,
+        y = b.y + 70;
+      await session.send("Input.dispatchTouchEvent", {
+        type: "touchStart",
+        touchPoints: [{ x, y }],
+      });
+      for (let i = 1; i <= 10; i++) {
+        await session.send("Input.dispatchTouchEvent", {
+          type: "touchMove",
+          touchPoints: [{ x, y: y - i * 10 }],
+        });
+        await page.waitForTimeout(20);
+      }
+      await session.send("Input.dispatchTouchEvent", {
+        type: "touchEnd",
+        touchPoints: [],
+      });
+      await page.waitForTimeout(250);
+      assert.ok(
+        (await page.evaluate(() => scrollY)) > beforeScroll + 40,
+        "Swipe over artwork must scroll",
+      );
+      await page
+        .getByRole("button", { name: "Reset arrangement", exact: true })
+        .click();
+      const grip = card.locator(".card-grip");
+      await grip.scrollIntoViewIfNeeded();
+      const g = await grip.boundingBox(),
+        before = await card.getAttribute("style");
+      const gx = g.x + g.width / 2,
+        gy = g.y + g.height / 2;
+      await session.send("Input.dispatchTouchEvent", {
+        type: "touchStart",
+        touchPoints: [{ x: gx, y: gy }],
+      });
+      for (let i = 1; i <= 10; i++) {
+        await session.send("Input.dispatchTouchEvent", {
+          type: "touchMove",
+          touchPoints: [{ x: gx + i * 4, y: gy - i * 2 }],
+        });
+        await page.waitForTimeout(20);
+      }
+      await session.send("Input.dispatchTouchEvent", {
+        type: "touchEnd",
+        touchPoints: [],
+      });
+      await page.waitForTimeout(100);
+      assert.notEqual(await card.getAttribute("style"), before);
+      await page
+        .getByRole("button", { name: "Reset arrangement", exact: true })
+        .click();
+      await page.locator('#workbench [data-project-link="weather"]').tap();
+      await page.locator("#case-study[open]").waitFor();
+      assert.equal(
+        await page.locator("#project-title").textContent(),
+        projects.weather.title,
+      );
+      await close(page);
+      await shot(page, "touch-inline-390");
+      await diagnostics(test);
+      await test.context.close();
+    },
+  );
+  for (const mode of ["no-webgl", "lost-context"])
+    await check(
+      `React Bits background: ${mode} retains an unobtrusive static fallback`,
+      async () => {
+        const test = await newPage(1440);
+        const { page } = test;
+        if (mode === "no-webgl")
+          await page.addInitScript(() => {
+            const get = HTMLCanvasElement.prototype.getContext;
+            HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+              return type === "webgl2" ? null : get.call(this, type, ...args);
+            };
+          });
+        await boot(page);
+        await page.mouse.move(700, 250);
+        await page.waitForTimeout(250);
+        if (mode === "lost-context") {
+          await page.waitForFunction(
+            () =>
+              document.querySelector(".ambient-grid canvas")?.dataset.ready ===
+              "true",
+          );
+          await page.evaluate(() =>
+            document
+              .querySelector(".ambient-grid canvas")
+              .getContext("webgl2")
+              .getExtension("WEBGL_lose_context")
+              .loseContext(),
+          );
+          await page.waitForTimeout(100);
+        }
+        assert.equal(
+          await page.locator(".ambient-grid canvas[data-ready]").count(),
+          0,
+        );
+        assert.notEqual(
+          await page
+            .locator(".ambient-grid")
+            .evaluate((n) => getComputedStyle(n, "::before").display),
+          "none",
+        );
+        assert.equal(await page.locator(".workbench-card").count(), 6);
+        await open(page, "weather");
+        await close(page);
+        await shot(page, mode + "-1440");
+        await diagnostics(test);
+        await test.context.close();
+      },
+    );
+  await check(
+    "React Bits draws real pixels, responds to the pointer, idles and respects pause",
+    async () => {
+      const test = await newPage(1440);
+      const { page } = test;
+      await page.addInitScript(() => {
+        window.__gridQA = { draws: 0, nonzero: 0 };
+        const draw = WebGL2RenderingContext.prototype.drawArraysInstanced;
+        WebGL2RenderingContext.prototype.drawArraysInstanced = function (
+          ...args
+        ) {
+          draw.apply(this, args);
+          window.__gridQA.draws++;
+          if (!window.__gridQA.nonzero) {
+            const data = new Uint8Array(
+              this.drawingBufferWidth * this.drawingBufferHeight * 4,
+            );
+            this.readPixels(
+              0,
+              0,
+              this.drawingBufferWidth,
+              this.drawingBufferHeight,
+              this.RGBA,
+              this.UNSIGNED_BYTE,
+              data,
+            );
+            for (let i = 3; i < data.length; i += 4)
+              if (data[i]) window.__gridQA.nonzero++;
+          }
+        };
+      });
+      await boot(page);
+      await page.mouse.move(700, 250);
+      await page.waitForFunction(
+        () =>
+          document.querySelector(".ambient-grid canvas")?.dataset.ready ===
+          "true",
+      );
+      assert.ok(
+        (await page.evaluate(() => window.__gridQA.nonzero)) > 100,
+        "Canvas must contain visible dots",
+      );
+      await page.waitForTimeout(1800);
+      const idle = await page.evaluate(() => window.__gridQA.draws);
+      await page.waitForTimeout(250);
+      assert.equal(
+        await page.evaluate(() => window.__gridQA.draws),
+        idle,
+        "No continuous idle rendering",
+      );
+      await page.mouse.move(650, 250);
+      await page.mouse.move(850, 320, { steps: 18 });
+      await page.waitForTimeout(120);
+      assert.ok((await page.evaluate(() => window.__gridQA.draws)) > idle + 3);
+      await page
+        .getByRole("button", { name: "Pause motion", exact: true })
+        .click();
+      await page.waitForTimeout(100);
+      const paused = await page.evaluate(() => window.__gridQA.draws);
+      await page.mouse.move(600, 280, { steps: 8 });
+      await page.waitForTimeout(150);
+      assert.equal(await page.evaluate(() => window.__gridQA.draws), paused);
+      await page
+        .getByRole("button", { name: "Switch to dark mode", exact: true })
+        .click();
+      await page.waitForTimeout(120);
+      assert.ok(
+        await page.locator(".ambient-grid canvas[data-ready]").isVisible(),
+      );
+      await shot(page, "background-dark-1440");
       await diagnostics(test);
       await test.context.close();
     },

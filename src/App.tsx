@@ -19,7 +19,6 @@ import { Work } from "./field/Work.tsx";
 export function App() {
   const [enhanced, setEnhanced] = useState(false);
   const [open, setOpen] = useState<ProjectId | null>(null);
-  const [xray, setXray] = useState(false);
   const [state, dispatch] = useReducer(explorerReducer, initialExplorerState);
   const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
   const opener = useRef<HTMLElement | null>(null);
@@ -100,16 +99,13 @@ export function App() {
         <Hero
           enhanced={enhanced}
           reduced={reduced}
-          xray={xray}
-          onXray={() => setXray(!xray)}
+          inactive={open !== null}
           onProjectNavigate={navigate}
         />
         <Work
           state={state}
           dispatch={dispatch}
           reduced={reduced}
-          xray={xray}
-          onXray={() => setXray(!xray)}
           onProjectNavigate={navigate}
         />
         <Capabilities onProjectNavigate={navigate} />

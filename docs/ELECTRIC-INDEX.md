@@ -1,5 +1,9 @@
 # Electric Index / Delivery
 
+Historical baseline at `0fba9c9` / `baseline/electric-index`. The owner liked
+this version and subsequently requested inline cards, no X-ray and a quiet
+React Bits background. Current evidence: [Inline Refinement](INLINE-REFINEMENT.md).
+
 ## Direction
 
 The owner rejected Aperture Lab and delegated creative control. Electric Index

@@ -13,7 +13,6 @@ import {
 } from "../state/explorer.ts";
 import { InlineCase, SourceLinks } from "../studio/Work.tsx";
 import { ProjectPoster } from "./ProjectPoster.tsx";
-import { Perspective } from "./Hero.tsx";
 
 const headings = {
   outreach: "The next opportunity.",
@@ -35,15 +34,11 @@ export function Work({
   state,
   dispatch,
   reduced,
-  xray,
-  onXray,
   onProjectNavigate,
 }: {
   state: ExplorerState;
   dispatch: Dispatch<ExplorerAction>;
   reduced: boolean;
-  xray: boolean;
-  onXray: () => void;
   onProjectNavigate: ProjectNavigate;
 }) {
   const visible = visibleProjectIds(state.filter);
@@ -73,7 +68,6 @@ export function Work({
             </button>
           ))}
         </div>
-        <Perspective xray={xray} onToggle={onXray} />
       </div>
       <div
         className={`project-gallery${state.filter !== "all" ? " is-filtered" : ""}`}
@@ -92,7 +86,7 @@ export function Work({
                 onNavigate={onProjectNavigate}
                 className="gallery-artwork"
               >
-                <ProjectPoster id={id} xray={xray} reduced={reduced} />
+                <ProjectPoster id={id} reduced={reduced} />
                 <span className="sr-only">Explore {project.title}</span>
               </ProjectLink>
               <div className="gallery-copy">

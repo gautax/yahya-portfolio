@@ -1,6 +1,29 @@
 # Portfolio Transformation Progress
 
-## Electric Index (Current)
+## Inline Refinement (Current)
+
+Owner likes Electric Index and asks to remove X-ray, expose the physical cards
+on the homepage without Play, and add a pleasant React Bits background.
+
+- [x] Protect liked version with baseline/electric-index at 0fba9c9.
+- [x] Create refine/inline-projects without push or deployment.
+- [x] Remove X-ray and the modal/Play gate; preserve case-study stack exploration.
+- [x] Put all six cards in the homepage, with physics, pause/reset and touch grips.
+- [x] Inspect the real React Bits Dot Grid demo/source/license and integrate quietly.
+- [x] Preserve static fallbacks, reduced motion, original facts, assets and Pages settings.
+- [x] Strict types, all 20 tests and production static build pass.
+- [x] Frozen production browser run: 104 passed, 0 failed, 72 screenshots at six widths.
+- [x] Supplemental layout, axe and optional-chunk fallbacks: all 16 results pass.
+- [x] Fresh Lighthouse: mobile 97/100/100/100, desktop 100/100/100/100; no layout jump.
+- [x] Save before/after, normal-motion desktop/mobile captures and local review gallery.
+
+Current delivery: docs/INLINE-REFINEMENT.md. Final frozen run:
+2026-12-11T22-40-19-781Z-qa. Review: qa/artifacts/inline-refinement/index.html.
+
+Current preview: http://127.0.0.1:4173/yahya-portfolio/.
+No public deployment or push is authorized.
+
+## Electric Index (Previous Baseline)
 
 Owner rejected the metallic/serif direction and delegated full creative control.
 

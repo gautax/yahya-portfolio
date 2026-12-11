@@ -1,8 +1,8 @@
 # Yahya Menkari / Electric Index
 
 An expressive, work-first AI engineering portfolio. Six source-grounded project
-prints form an interactive contact sheet and asymmetric gallery. X-ray reveals
-their architecture; Play opens a physical workbench using Matter.js.
+prints form an inline, physical project playground and asymmetric gallery.
+Matter.js handles the cards; a quiet React Bits Dot Grid responds to the pointer.
 
 React, Vite and TypeScript produce prerendered static HTML. No backend, API
 keys, paid service, runtime CDN, analytics or remote AI call.
@@ -31,13 +31,15 @@ deployable. The source HTML and `.prerender/` are not production servers.
 ## Experience And Source
 
 - `src/field/Header.tsx`: personal signature, navigation, themes and mobile menu.
-- `Hero.tsx`: authored headline, draggable native reel and entry to Play.
+- `Hero.tsx`: authored headline, inline project cards and shared motion control.
 - `ProjectArtwork.tsx`: six distinct source-based SVG/HTML prints. The actual
   n8n capture and all 24 repository forecast values remain inspectable.
-- `ProjectPoster.tsx`: controlled X-ray reveal with measured stage connections.
+- `ProjectPoster.tsx`: clean artwork presentation for the project gallery.
 - `Work.tsx`: asymmetric project gallery, filters and native static disclosures.
-- `Workbench.tsx`: lazy-loaded physics, pointer/keyboard movement, reset, pause,
-  focus and case navigation. No continuous engine is loaded before activation.
+- `Workbench.tsx`: server-rendered cards, lazy-loaded physics, mouse/touch-grip
+  and keyboard movement, reset, pause and case navigation. Offscreen, hidden and
+  modal-covered physics stop; gentle home anchors keep all six cards visible.
+- `AmbientGrid.tsx`: theme-aware React Bits background with a static fallback.
 - `src/studio/Work.tsx`: shared native case studies, source links and fallbacks.
 - `src/components/`: common previews, icons, professional profile and contacts.
 - `src/data/`: immutable typed project facts, stack explanations and notes.
@@ -53,7 +55,8 @@ Both CVs, six projects, professional information and all destinations survive.
 
 No-JavaScript and blocked-entry states retain project summaries, source links,
 artwork and native disclosures. Reduced motion removes continuous animation
-and starts Play paused while preserving manipulation. Forecasts are a published
+and starts the inline cards paused while preserving manipulation. Touch swipes
+over artwork scroll normally; grips move cards. Forecasts are a published
 sample, not live weather or final-app accuracy proof. Medical projects remain
 unvalidated prototypes. See [Project Facts](docs/PROJECT-FACTS.md).
 
@@ -79,7 +82,8 @@ The older `portfolio-qa.cjs` and `studio-qa.cjs` document previous designs.
 The build verifies original professional text, source links, Pages paths and
 exact bytes of all 12 original assets, including both CVs. Bricolage Grotesque
 and Manrope are self-hosted with OFL notices. Magic UI adaptations and runtime
-library credits, including Matter.js, are in `assets/licenses/`. The historical
+library credits, including Matter.js and React Bits' MIT + Commons Clause
+notice, are in `assets/licenses/`. The historical
 Three.js concept/source assets are retained, but no Three.js scene is included
 in this production module graph.
 
@@ -90,7 +94,8 @@ Vite base: `/yahya-portfolio/`. All original PDF/PNG URLs are unchanged.
 
 Git preserves Systems Atlas at `5c492c6` (`baseline/systems-atlas-react`) and
 Aperture Lab at `1c3c217` (`baseline/aperture-lab`). Current work is isolated on
-`design/electric-index`; `main` still holds the initial baseline. There is no
+`refine/inline-projects`; `baseline/electric-index` protects the liked version
+at `0fba9c9`. `main` still holds the initial baseline. There is no
 configured remote, push, dispatched workflow or changed Pages setting.
 
 **No deployment before explicit owner approval.** The Pages workflow remains
@@ -100,5 +105,6 @@ to a published branch/folder. Follow [Deployment](docs/MIGRATION-DEPLOYMENT.md)
 only after approval.
 
 Current visual system: [Design](DESIGN.md). Delivery/evidence:
-[Electric Index](docs/ELECTRIC-INDEX.md). Earlier studio/migration reports are
+[Inline Refinement](docs/INLINE-REFINEMENT.md). [Electric Index](docs/ELECTRIC-INDEX.md)
+records the pre-refinement baseline. Earlier studio/migration reports are
 historical and their scores/screenshots do not describe the current build.

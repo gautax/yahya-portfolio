@@ -5,7 +5,7 @@
 The owner rejected Aperture Lab as dated and gave full creative control. This
 world replaces it, rather than applying another polish pass. An expressive,
 work-first editorial portfolio: ink, white space, cherry red, tactile project
-prints and the ability to look beneath their surface. Personal, curious and
+prints and hands-on project exploration. Personal, curious and
 approachable without pretending to be a large agency.
 
 ## Composition
@@ -13,8 +13,8 @@ approachable without pretending to be a large agency.
 - Compact asterisk signature and name, a plain navigation, both themes and CV.
 - Bricolage Grotesque's oversized, characterful "AI, put to work." introduces
   the category, not another giant rendering of the owner's name.
-- A native horizontal contact sheet makes actual work the opening visual.
-  Trackpad/touch, mouse dragging, arrows and ordinary keyboard links work.
+- Six physical project prints live directly in the opening composition.
+  No Play gate, full-screen workbench or X-ray mode.
 - Six differently composed project prints, in an asymmetric editorial sequence.
   Their subjects are the actual workflow, forecast and retrieval/application
   architectures. No fabricated screenshots, patient answers or live AI claims.
@@ -23,23 +23,29 @@ approachable without pretending to be a large agency.
 
 ## Signature Interactions
 
-X-ray exposes the actual source-derived stages and tools beneath each print.
-The reveal is a single continuous clipping transition, with measured curved
-connections adapted from Magic UI. It is deliberate click state shared by both
-views, not hover-driven content replacement. Visible explanations in case
-studies remain click-locked and remembered per project.
+The six prints are real physical objects in a bounded, unframed inline stage.
+Matter.js supplies collision/constraint physics. Gentle home anchors preserve
+the readable arrangement rather than leaving a pile obscuring project links.
+Visitors drag with a mouse, use a touch grip, move by keyboard, pause, reset
+and open genuine cases. Touching artwork preserves normal vertical scrolling.
+All six cards render as static HTML before the engine loads; unavailable
+JavaScript or an engine chunk failure leaves useful project links.
+Physics stops offscreen, hidden, paused, asleep or covered by a case study.
+Reduced motion starts still; explicit resume and manipulation remain available.
 
-Play opens "Work, in motion.": the six prints become physical objects in a
-bounded workbench. Matter.js supplies real collision/constraint physics.
-Visitors can drag, move by keyboard, pause, reset and open a genuine case.
-It is an optional full-screen interaction, not an obstacle before reading.
-The engine is loaded only on opening, stops hidden/paused/asleep, and is
-disposed on close. Reduced motion starts still; manipulation remains available.
+React Bits' actual Dot Grid implementation creates a faint pointer-responsive
+ground behind the opening composition, not behind the long reading chapters.
+No intro wave, click shockwave, glow, constant ambient loop or neon. Static dots
+paint immediately. Fine-pointer movement progressively activates WebGL, keeping
+shader startup out of the initial load; touch-only devices keep the quiet still.
+It idles when settled and shares the pause control. Themes use muted gray/red dots.
+Reduced motion, missing WebGL/chunks and context loss retain static CSS dots.
+Case-study architectures and click-locked tool explanations are unchanged.
 No sound, cursor replacement, scroll hijack, autoplay video or random popup.
 
 The only page entrance is the two-line headline's authored masked movement.
 Other motion belongs to a control, project trace or physical interaction.
-No blanket fade-in sections or background rendering loop.
+No blanket fade-in sections or continuous idle background rendering loop.
 
 ## System
 
@@ -49,13 +55,14 @@ breakpoints. The original fonts remain available as preserved assets.
 
 Ground/ink: #fafafa / #20211f. Signature red: #ee334f.
 Project grounds: cherry, sky, pale green, ink, pink, yellow. Color distinguishes
-six subjects, not unrelated effects. X-ray uses one ink/green technical plane.
+six subjects, not unrelated effects.
 Dark mode changes paper/ink without recoloring source captures or project art.
 
 Page edges are shared; project proportions and vertical positions vary. Touch
 targets are 44px wherever practical; icon controls have names/tooltips; native
 details/range/dialog affordances remain. Phone layouts are recomposed, not a
-scaled desktop. Horizontal overflow belongs only inside the bounded reel.
+scaled desktop. The inline stage uses three columns/two rows on desktop and
+two columns/three rows on phones, without page overflow.
 
 ## Truth And Hosting
 
@@ -69,5 +76,5 @@ base and public URL. There is no backend, paid service, key, runtime font CDN or
 remote model call. The old Three.js hero is not in the production module graph;
 its source/assets remain available in Git and the historical concept archive.
 
-Recovery: tag baseline/aperture-lab at 1c3c217. New work is isolated on
-design/electric-index. No remote publication without explicit owner approval.
+Recovery: baseline/electric-index at 0fba9c9 preserves the liked version.
+Refinement branch: refine/inline-projects. No remote publication without approval.
