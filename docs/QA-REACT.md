@@ -1,5 +1,8 @@
 # React Production QA
 
+> Historical Systems Atlas results, not current Aperture Lab acceptance.
+> Current checks and evidence are in [Studio Delivery](STUDIO-DELIVERY.md).
+
 Latest run: 2026-12-11T09-11-26-505Z-react-visual-final. Target: http://127.0.0.1:4173/yahya-portfolio/
 
 ## Results

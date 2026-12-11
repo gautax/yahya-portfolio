@@ -1,0 +1,640 @@
+@font-face {
+  font-family: Studio;
+  src: url("../../assets/fonts/manrope-variable.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: StudioSerif;
+  src: url("../../assets/fonts/instrument-serif-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+.concept.concept h1 em,
+.concept.concept .research-note p {
+  font-family: StudioSerif, Georgia, serif;
+}
+@media (max-width: 700px) {
+  .concept .concept-hero {
+    height: 100svh;
+    min-height: 820px;
+  }
+}
+.concept {
+  --ink: #f5f7fa;
+  --ground: #080a0d;
+  color: var(--ink);
+  background: var(--ground);
+  font-family: Studio, sans-serif;
+  letter-spacing: 0;
+}
+.concept a {
+  color: inherit;
+  text-decoration: none;
+}
+.concept-header {
+  height: 104px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5.5%;
+  font-size: 14px;
+}
+.concept-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.concept-mark {
+  font-size: 35px;
+  line-height: 1;
+  font-weight: 500;
+}
+.concept-mark span {
+  display: inline-block;
+  margin-left: -3px;
+  color: #93ceff;
+}
+.concept-header nav {
+  display: flex;
+  gap: 38px;
+  align-items: center;
+}
+.concept-header nav a:last-child {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.concept-resume {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.concept .icon {
+  width: 19px;
+  height: 19px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+}
+.concept-hero {
+  height: 900px;
+  position: relative;
+  overflow: hidden;
+  min-height: 760px;
+}
+.intelligence-scene {
+  position: absolute;
+  inset: 0;
+}
+.intelligence-scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline-offset: -6px;
+  touch-action: pan-y;
+}
+.scene-fallback {
+  position: absolute;
+  width: 48%;
+  right: 5%;
+  top: 14%;
+  color: #9aabb7;
+  opacity: 0.45;
+}
+.scene-fallback svg {
+  width: 100%;
+  height: auto;
+}
+.scene-ready .scene-fallback {
+  display: none;
+}
+.aperture-copy {
+  position: absolute;
+  left: 8%;
+  top: 27%;
+  max-width: 610px;
+  pointer-events: none;
+}
+.aperture-copy a {
+  pointer-events: auto;
+}
+.concept-role {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #b7c4d1;
+  margin-bottom: 34px;
+}
+.concept-role > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 100%;
+  background: #9bd6ff;
+}
+.concept h1 {
+  font-size: 76px;
+  line-height: 1.09;
+  font-weight: 400;
+  margin: 0;
+  letter-spacing: 0;
+}
+.concept h1 em {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  color: #b5c9e0;
+}
+.aperture-copy > p {
+  font-size: 17px;
+  line-height: 1.8;
+  max-width: 410px;
+  color: #aeb8c5;
+  margin-top: 27px;
+}
+.concept-actions {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-top: 32px;
+  font-size: 14px;
+}
+.concept-actions > a:last-child {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.concept-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: 54px;
+  padding: 0 22px;
+  background: #e9f2ff;
+  color: #12181f !important;
+  border-radius: 4px;
+  font-size: 14px;
+}
+.concept-bottom {
+  position: absolute;
+  bottom: 44px;
+  left: 8%;
+  right: 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 28px;
+}
+.concept-system > span {
+  display: block;
+  color: #8d9baa;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+.concept-modes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.concept-modes button {
+  padding: 12px 17px;
+  color: #8d9baa;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  min-height: 44px;
+  border-radius: 4px;
+}
+.concept-modes button[aria-pressed="true"] {
+  background: #25303c;
+  color: #e8f3ff;
+}
+.concept-pause {
+  display: grid;
+  place-items: center;
+}
+.concept-footer-note {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  font-size: 12px;
+  color: #8993a0;
+}
+.concept-work {
+  background: #f5f7fa;
+  color: #11151b;
+  padding: 95px 8% 100px;
+}
+.concept-work > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  align-items: flex-start;
+}
+.concept-work > div:first-child > span {
+  font-size: 14px;
+  padding-top: 10px;
+}
+.concept-work h2 {
+  font-size: 42px;
+  max-width: 620px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.concept-products {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 40px;
+  margin-top: 70px;
+}
+.concept-products h3 {
+  font-size: 23px;
+  font-weight: 400;
+  margin: 25px 0 9px;
+}
+.concept-products p {
+  font-size: 13px;
+  color: #6b7480;
+}
+.concept-window {
+  padding: 30px 24px 0;
+  background: #dbe5f4;
+  height: 300px;
+  overflow: hidden;
+}
+.concept-window > div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #fff;
+  color: #777;
+  padding: 12px;
+  border-radius: 6px 6px 0 0;
+  font-size: 10px;
+}
+.concept-window i {
+  width: 5px;
+  height: 5px;
+  border-radius: 100%;
+  background: #bcc3cf;
+}
+.concept-window span {
+  margin: auto;
+}
+.concept-window img {
+  display: block;
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  object-position: left;
+}
+.concept-forecast {
+  position: relative;
+  background: #0e1621;
+  color: #c5d7eb;
+  height: 300px;
+  padding: 30px;
+  overflow: hidden;
+}
+.concept-forecast > span {
+  display: block;
+  font-size: 12px;
+}
+.concept-forecast strong {
+  font-weight: 400;
+  font-size: 46px;
+}
+.concept-forecast strong span {
+  font-size: 20px;
+}
+.concept-forecast svg {
+  width: 100%;
+  height: 135px;
+  fill: none;
+  stroke: #9acaff;
+  stroke-width: 2;
+}
+.concept-forecast small {
+  font-size: 9px;
+  color: #97a8bb;
+}
+.concept-research {
+  --ink: #17242d;
+  --ground: #f6f7f4;
+}
+.concept-research .concept-header {
+  border-bottom: 1px solid #d7dde1;
+}
+.concept-research .concept-mark span {
+  color: #285bd9;
+}
+.concept-research .intelligence-scene {
+  left: 10%;
+  top: 6%;
+}
+.research-top {
+  display: flex;
+  justify-content: space-between;
+  position: absolute;
+  top: 145px;
+  left: 6%;
+  right: 6%;
+  font-size: 12px;
+  color: #667680;
+}
+.concept-research h1 {
+  position: absolute;
+  top: 234px;
+  left: 6%;
+  font-size: 74px;
+  line-height: 1.12;
+  z-index: 2;
+}
+.concept-research h1 em {
+  color: #2452c3;
+}
+.concept-description {
+  position: absolute;
+  top: 454px;
+  left: 6%;
+  width: 320px;
+  color: #6d7883;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.concept-research .concept-cta {
+  position: absolute;
+  left: 6%;
+  top: 590px;
+  background: #234cbd;
+  color: #fff !important;
+}
+.research-note {
+  position: absolute;
+  right: 6%;
+  top: 285px;
+  width: 175px;
+}
+.research-note > span {
+  color: #8c98a3;
+  font-size: 12px;
+}
+.research-note p {
+  font-family: Georgia, serif;
+  font-size: 27px;
+  color: #4f6280;
+  line-height: 1.3;
+  margin-top: 18px;
+}
+.concept-research .concept-system > span,
+.concept-research .concept-footer-note {
+  color: #667680;
+}
+.concept-research .concept-modes button {
+  color: #738291;
+}
+.concept-research .concept-modes button[aria-pressed="true"] {
+  background: #e0e8f9;
+  color: #234cbd;
+}
+.concept-research .concept-work {
+  background: #e7edf7;
+}
+.concept-research .concept-products {
+  grid-template-columns: 1fr 1fr;
+}
+.concept-signal {
+  --ground: #174bed;
+  --ink: #fff;
+}
+.concept-signal .concept-header {
+  height: 95px;
+}
+.concept-signal .concept-mark span {
+  color: #c7deff;
+}
+.concept-signal .intelligence-scene {
+  top: 100px;
+  transform: scale(0.9);
+}
+.signal-heading {
+  position: absolute;
+  text-align: center;
+  top: 145px;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.signal-heading > span {
+  font-size: 12px;
+  color: #cbd9ff;
+}
+.concept-signal h1 {
+  font-size: 90px;
+  line-height: 1.03;
+  margin-top: 20px;
+}
+.concept-signal h1 em {
+  color: white;
+}
+.signal-left {
+  position: absolute;
+  left: 6%;
+  top: 500px;
+}
+.signal-left p {
+  font-size: 21px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+.signal-left a {
+  display: flex;
+  gap: 20px;
+  font-size: 13px;
+}
+.signal-right {
+  position: absolute;
+  right: 6%;
+  top: 515px;
+  text-align: right;
+  font-size: 14px;
+}
+.signal-right p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #c6d7ff;
+}
+.concept-signal .concept-bottom {
+  bottom: 28px;
+  left: 6%;
+  right: 6%;
+}
+.concept-signal .concept-system > span,
+.concept-signal .concept-footer-note {
+  color: #d3e1ff;
+}
+.concept-signal .concept-modes button {
+  color: #d3e1ff;
+}
+.concept-signal .concept-modes button[aria-pressed="true"] {
+  background: #fff;
+  color: #174bed;
+}
+.concept-signal .concept-work {
+  background: #fbfcff;
+}
+.concept-signal .concept-products {
+  grid-template-columns: 1fr 1fr;
+}
+@media (max-width: 700px) {
+  .concept-header {
+    height: 84px;
+    padding: 0 6%;
+    font-size: 12px;
+  }
+  .concept-brand {
+    gap: 9px;
+  }
+  .concept-mark {
+    font-size: 30px;
+  }
+  .concept-header nav {
+    display: none;
+  }
+  .concept-hero {
+    height: 900px;
+    min-height: 900px;
+  }
+  .aperture-copy {
+    top: 128px;
+    left: 7%;
+    right: 7%;
+    max-width: none;
+  }
+  .concept-role {
+    font-size: 12px;
+    margin-bottom: 23px;
+  }
+  .concept h1 {
+    font-size: 50px;
+    line-height: 1.07;
+  }
+  .aperture-copy > p {
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 320px;
+    margin-top: 20px;
+  }
+  .concept-actions {
+    margin-top: 22px;
+    gap: 15px;
+    flex-wrap: wrap;
+    font-size: 12px;
+  }
+  .concept-cta {
+    min-height: 48px;
+    padding-inline: 16px;
+    font-size: 12px;
+    gap: 20px;
+  }
+  .concept-bottom {
+    bottom: 26px;
+    left: 7%;
+    right: 7%;
+    display: block;
+  }
+  .concept-footer-note {
+    display: none;
+  }
+  .concept-system > span {
+    font-size: 11px;
+  }
+  .concept-modes button {
+    font-size: 12px;
+    padding-inline: 14px;
+  }
+  .concept-work {
+    padding: 54px 7%;
+  }
+  .concept-work > div:first-child {
+    display: block;
+  }
+  .concept-work h2 {
+    font-size: 32px;
+    margin-top: 20px;
+  }
+  .concept-products {
+    grid-template-columns: 1fr !important;
+    gap: 40px;
+    margin-top: 40px;
+  }
+  .scene-fallback {
+    width: 84%;
+    right: 8%;
+    top: 48%;
+  }
+  .research-top {
+    top: 112px;
+    font-size: 9px;
+  }
+  .research-top > span:last-child {
+    display: none;
+  }
+  .concept-research h1 {
+    top: 170px;
+    left: 7%;
+    font-size: 47px;
+  }
+  .concept-description {
+    top: 292px;
+    left: 7%;
+    width: 300px;
+    font-size: 14px;
+  }
+  .concept-research .concept-cta {
+    top: 403px;
+    left: 7%;
+  }
+  .research-note {
+    display: none;
+  }
+  .concept-research .intelligence-scene {
+    left: 0;
+    top: 4%;
+  }
+  .signal-heading {
+    top: 145px;
+  }
+  .concept-signal h1 {
+    font-size: 62px;
+  }
+  .signal-left {
+    top: 365px;
+    left: 7%;
+  }
+  .signal-left p {
+    font-size: 16px;
+  }
+  .signal-right {
+    top: 380px;
+    right: 7%;
+    font-size: 12px;
+  }
+  .signal-right p {
+    font-size: 10px;
+  }
+  .concept-signal .intelligence-scene {
+    top: 4%;
+    transform: scale(0.86);
+  }
+}

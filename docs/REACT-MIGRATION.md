@@ -1,5 +1,10 @@
 # React Migration / Systems Atlas
 
+> Historical migration report. Aperture Lab replaces this visual design and
+> adds Motion/Three.js. Use [Studio Delivery](STUDIO-DELIVERY.md),
+> [Design](../DESIGN.md) and [README](../README.md) for the current implementation.
+> Scores and screenshots below describe the former build only.
+
 ## Decision
 
 The owner authorized a React/Vite/TypeScript migration where it provided a

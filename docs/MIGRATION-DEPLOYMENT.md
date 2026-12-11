@@ -5,9 +5,11 @@
 Public deployment requires explicit owner approval. Adding this workflow does
 not grant that approval. Do not dispatch it, publish, push, modify repository
 settings, or request tokens as part of preparing or testing this migration.
-This supplied workspace has no Git metadata; no branch or commit can be made
-here without separately establishing a checkout. Do not initialize one merely
-to deploy.
+The supplied workspace originally had no Git metadata. The owner subsequently
+requested protection with Git: local commit `5c492c6` and tag
+`baseline/systems-atlas-react` preserve the incumbent; redesign work is on
+`design/lab-studio`. No remote is configured and nothing was pushed. This local
+backup is not a remote checkout or authorization to deploy.
 
 The repository remains `gautax/yahya-portfolio`. The existing public URL remains
 [https://gautax.github.io/yahya-portfolio/](https://gautax.github.io/yahya-portfolio/).

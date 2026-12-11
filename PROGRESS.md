@@ -1,6 +1,43 @@
 # Portfolio Transformation Progress
 
-## React Migration (Current Work)
+## Lab / Studio Redesign (Current)
+
+The owner rejected the prior visual direction. Replace the complete visual
+experience, preserving factual content/functionality and Pages compatibility.
+
+- [x] Protect the current source/assets in local Git: commit 5c492c6 and tag baseline/systems-atlas-react.
+- [x] Create independent local branch design/lab-studio. No remote configured or contacted for publishing.
+- [x] Inspect installed frontend skills and begin live component-demo/source research.
+- [x] Render three distinct high-fidelity homepage concepts on desktop/mobile (12 captures).
+- [x] Compare screenshots and select Aperture Lab independently.
+- [x] Implement the complete selected experience, preserving content and controls.
+- [x] Typecheck, 20 unit/deployment/render tests, static build and 12 original asset checks pass.
+- [x] First desktop/mobile visual pass: fix development asset rebasing, label wrapping, viewport framing and fallback imagery.
+- [x] Browser/visual QA: 114 passed, 0 failed; 67 captures at six widths, exact content/assets preserved.
+- [x] Fresh Lighthouse: mobile 99/100/100/100; desktop 94/100/100/100. Full npm audit: 0 vulnerabilities.
+- [x] Final screenshots, design decisions, limitations and run instructions in docs/STUDIO-DELIVERY.md and local review gallery.
+
+Current context: PRODUCT.md. Exploration: docs/STUDIO-EXPLORATION.md.
+New production browser suite: tests/studio-qa.cjs. Production preview stays
+http://127.0.0.1:4173/yahya-portfolio/; development is port 5173, same base.
+New design lives in src/studio and styles.css. Three.js is lazy-loaded,
+30fps-capped and idle offscreen/hidden/paused; a real rendered PNG is available
+before WebGL and without JavaScript. Core project data is unchanged.
+The obsolete Systems Atlas controllers were removed; Git retains them.
+No source/assets/configuration edits while frozen production QA is running.
+No publishing before explicit owner approval.
+
+Final frozen run: 2026-12-11T12-58-59-960Z-qa. Runtime room filtering is replaced
+with the same pre-baked HDR cube/mip chain; shader compilation is asynchronous.
+Touch/data-saving devices activate the scene on demand. Final QA includes these
+paths and an invalid-lighting fallback. Rapid history traversal regression fixed
+and covered with repeated Back/Forward cycles. Subsequent work is evidence/docs
+and complete third-party license notices only; executable application/config
+and visual assets are unchanged after the frozen pass.
+Review: qa/artifacts/lab-studio/review/index.html. All three rendered concepts,
+desktop/mobile before-after, final full pages, cases and audit reports included.
+
+## React Migration (Previous Delivery)
 
 Owner authorized React/Vite/TypeScript only where justified. Selected migration:
 typed project contracts and declarative state replace manual DOM synchronization;

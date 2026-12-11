@@ -1,7 +1,7 @@
 # Systems Atlas / Delivery
 
-> Historical vanilla delivery. The current implementation is React/Vite/TypeScript.
-> Use [React Migration](REACT-MIGRATION.md), [README](../README.md) and
+> Historical vanilla delivery. The current implementation is Aperture Lab.
+> Use [Studio Delivery](STUDIO-DELIVERY.md), [README](../README.md) and
 > [Migration And Deployment](MIGRATION-DEPLOYMENT.md) for current commands and
 > approval-gated publishing. Scores and screenshots below describe the former
 > vanilla build, not the current React build.

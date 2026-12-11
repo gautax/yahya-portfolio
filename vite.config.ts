@@ -25,7 +25,7 @@ function developmentHtml(): Plugin {
     name: 'development-static-profile',
     apply: 'serve',
     transformIndexHtml: {
-      order: 'pre',
+      order: 'post',
       async handler(html, context) {
         if (!context.server) return html;
         const { render } = await context.server.ssrLoadModule('/src/entry-server.tsx');

@@ -48,10 +48,10 @@ function Diagram({ project, active }: { project: Project; active: readonly FlowS
   return <div className="system-diagram">{nodes.map(([title, subtitle], i) => <div key={i} className={`diagram-node${active.includes(i as FlowStage) ? ' is-active' : ''}`} data-preview-stage={i}><span className="diagram-index">{`0${i + 1}`}</span><div><strong>{title}</strong><small>{subtitle}</small></div><span className="diagram-port" aria-hidden="true" /></div>)}</div>;
 }
 
-export function ProjectPreview({ project, toolIndex, hour, onHourChange, modal = false, onExpand, enhanced = false }: {
-  project: Project; toolIndex: number; hour: number; onHourChange: (hour: number) => void; modal?: boolean; onExpand?: MouseEventHandler<HTMLButtonElement>; enhanced?: boolean;
+export function ProjectPreview({ project, toolIndex, hour, onHourChange, modal = false, onExpand, enhanced = false, instanceId }: {
+  project: Project; toolIndex: number; hour: number; onHourChange: (hour: number) => void; modal?: boolean; onExpand?: MouseEventHandler<HTMLButtonElement>; enhanced?: boolean; instanceId?: string;
 }) {
-  const id = modal ? 'dialog-preview' : 'project-preview';
+  const id = instanceId ?? (modal ? 'dialog-preview' : 'project-preview');
   const image = <img src={assetUrl('outreach-workflow.webp')} alt="Actual n8n company qualification workflow with website scanning and career page routing" width="1309" height="466" loading="lazy" decoding="async" />;
   return <div id={id} className={`preview-content${project.preview.kind === 'image' ? ' image-preview' : ''}`}>
     {project.preview.kind === 'image'

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { ProjectId } from '../data/types.ts';
 import { assetUrl } from '../lib/urls.ts';
 import { Icon } from './Icon.tsx';
+import { Brand } from '../studio/Hero.tsx';
 import { ProjectLink, type ProjectNavigate } from './ProjectLink.tsx';
 
 interface ProjectNavigationProps {
@@ -257,8 +258,9 @@ export function Contact() {
 export function Footer() {
   return (
     <footer className="site-footer container">
-      <a className="brand" href="#home" aria-label="ym: Yahya Menkari, back to top"><span className="monogram">ym<span>:</span></span></a>
+      <a className="studio-brand" href="#home" aria-label="Yahya Menkari, back to top"><Brand /></a>
       <span>&copy; 2026 Yahya Menkari</span>
+      <a className="text-link" href={assetUrl('licenses/COMPONENTS.txt')} target="_blank" rel="noreferrer">Colophon</a>
       <a className="text-link" href="#home">Back to top <Icon name="arrow" /></a>
     </footer>
   );

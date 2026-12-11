@@ -1,69 +1,125 @@
-import { useCallback, useEffect, useReducer, useState } from 'react';
-import { flushSync } from 'react-dom';
-import { Header } from './components/Header.tsx';
-import { Hero } from './components/Hero.tsx';
-import { Symbols } from './components/Icon.tsx';
-import { ProjectExplorer } from './components/ProjectExplorer.tsx';
-import type { ProjectNavigate } from './components/ProjectLink.tsx';
-import { About, Capabilities, Contact, Footer } from './components/StaticSections.tsx';
-import { isProjectId } from './data/types.ts';
-import { useMediaQuery } from './hooks/useMediaQuery.ts';
-import { usePageMotion } from './hooks/usePageMotion.ts';
-import { explorerReducer, initialExplorerState } from './state/explorer.ts';
+import { useCallback, useEffect, useReducer, useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { Symbols } from "./components/Icon.tsx";
+import type { ProjectNavigate } from "./components/ProjectLink.tsx";
+import {
+  About,
+  Capabilities,
+  Contact,
+  Footer,
+} from "./components/StaticSections.tsx";
+import { isProjectId, type ProjectId } from "./data/types.ts";
+import { useMediaQuery } from "./hooks/useMediaQuery.ts";
+import { explorerReducer, initialExplorerState } from "./state/explorer.ts";
+import { Header, Hero } from "./studio/Hero.tsx";
+import { CaseStudy, Work } from "./studio/Work.tsx";
 
 export function App() {
   const [enhanced, setEnhanced] = useState(false);
-  const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
-  const compact = useMediaQuery('(max-width: 850px)');
+  const [open, setOpen] = useState<ProjectId | null>(null);
   const [state, dispatch] = useReducer(explorerReducer, initialExplorerState);
-
+  const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const opener = useRef<HTMLElement | null>(null);
   useEffect(() => {
     const restore = () => {
-      const value = new URL(location.href).searchParams.get('project');
-      dispatch({ type: 'select-project', id: isProjectId(value) ? value : 'outreach', resetFilter: true });
+      const value = new URL(location.href).searchParams.get("project");
+      const id = isProjectId(value) ? value : null;
+      if (id) dispatch({ type: "select-project", id, resetFilter: true });
+      setOpen(id);
     };
     restore();
     setEnhanced(true);
-    window.addEventListener('popstate', restore);
-    return () => window.removeEventListener('popstate', restore);
+    window.addEventListener("popstate", restore);
+    return () => window.removeEventListener("popstate", restore);
   }, []);
   useEffect(() => {
     if (!enhanced) return;
-    document.documentElement.dataset.enhanced = 'true';
-    return () => { delete document.documentElement.dataset.enhanced; };
+    document.documentElement.dataset.enhanced = "true";
+    return () => {
+      delete document.documentElement.dataset.enhanced;
+    };
   }, [enhanced]);
-  useEffect(() => {
-    if (!enhanced) return;
-    const url = new URL(location.href);
-    if (state.projectId === 'outreach') url.searchParams.delete('project');
-    else url.searchParams.set('project', state.projectId);
-    history.replaceState(null, '', url);
-  }, [state.projectId, enhanced]);
-  usePageMotion(enhanced, reducedMotion);
 
   const navigate: ProjectNavigate = useCallback((event, id) => {
-    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (
+      event.button !== 0 ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
     event.preventDefault();
-    flushSync(() => dispatch({ type: 'select-project', id, resetFilter: true }));
+    opener.current = event.currentTarget;
     const url = new URL(location.href);
-    url.searchParams.set('project', id);
-    url.hash = 'projects';
-    history.replaceState(null, '', url);
-    document.getElementById('project-title')?.focus({ preventScroll: true });
-    document.getElementById('projects')?.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth' });
-  }, [reducedMotion]);
-
-  return <>
-    <Symbols />
-    <a className="skip-link" href="#main">Skip to content</a>
-    <Header />
-    <main id="main">
-      <Hero enhanced={enhanced} onProjectNavigate={navigate} />
-      <ProjectExplorer state={state} dispatch={dispatch} enhanced={enhanced} compact={compact} reducedMotion={reducedMotion} />
-      <Capabilities onProjectNavigate={navigate} />
-      <About onProjectNavigate={navigate} />
-      <Contact />
-    </main>
-    <Footer />
-  </>;
+    url.searchParams.set("project", id);
+    url.hash = "projects";
+    history.pushState({ portfolioCase: true }, "", url);
+    flushSync(() => {
+      dispatch({ type: "select-project", id, resetFilter: true });
+      setOpen(id);
+    });
+  }, []);
+  const close = useCallback(() => {
+    if (open === null) return;
+    setOpen(null);
+    if (history.state?.portfolioCase) history.back();
+    else {
+      const url = new URL(location.href);
+      url.searchParams.delete("project");
+      history.replaceState(null, "", url);
+    }
+    requestAnimationFrame(() => {
+      const target = opener.current?.isConnected
+        ? opener.current
+        : document.querySelector<HTMLElement>("#projects h2");
+      target?.focus({ preventScroll: true });
+    });
+  }, [open]);
+  const next = useCallback((id: ProjectId) => {
+    const url = new URL(location.href);
+    url.searchParams.set("project", id);
+    history.replaceState(history.state, "", url);
+    flushSync(() => {
+      dispatch({ type: "select-project", id, resetFilter: true });
+      setOpen(id);
+    });
+    document.getElementById("project-title")?.focus({ preventScroll: true });
+  }, []);
+  return (
+    <>
+      <Symbols />
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <Header enhanced={enhanced} />
+      <main id="main">
+        <Hero
+          enhanced={enhanced}
+          reduced={reduced}
+          inactive={open !== null}
+          onProjectNavigate={navigate}
+        />
+        <Work
+          state={state}
+          dispatch={dispatch}
+          enhanced={enhanced}
+          reduced={reduced}
+          onProjectNavigate={navigate}
+        />
+        <Capabilities onProjectNavigate={navigate} />
+        <About onProjectNavigate={navigate} />
+        <Contact />
+      </main>
+      <Footer />
+      <CaseStudy
+        open={open !== null}
+        state={state}
+        dispatch={dispatch}
+        reduced={reduced}
+        onClose={close}
+        onNext={next}
+      />
+    </>
+  );
 }

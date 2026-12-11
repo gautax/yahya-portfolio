@@ -1,0 +1,12 @@
+{
+  "width": 256,
+  "height": 256,
+  "levels": 6,
+  "type": 1016,
+  "colorSpace": "srgb-linear",
+  "mapping": 301,
+  "format": 1023,
+  "minFilter": 1008,
+  "magFilter": 1006,
+  "flipY": false
+}
