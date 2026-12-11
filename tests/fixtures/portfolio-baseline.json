@@ -1,0 +1,757 @@
+{
+  "projects": {
+    "outreach": {
+      "title": "AI Job Discovery & Outreach Platform",
+      "category": "Intelligent automation / Personal prototype",
+      "categories": [
+        "automation",
+        "genai",
+        "cloud"
+      ],
+      "description": "A coordinated system for company discovery, contact research and evidence-grounded outreach, with a human in control of every send.",
+      "flow": [
+        "Discover",
+        "Qualify",
+        "Research",
+        "Review & send"
+      ],
+      "stages": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          2
+        ]
+      ],
+      "proof": "12 n8n workflow exports / 5 dashboard views",
+      "evidence": [
+        [
+          "12",
+          "workflow exports"
+        ],
+        [
+          "5",
+          "dashboard views"
+        ]
+      ],
+      "preview": {
+        "kind": "image",
+        "label": "Repository screenshot",
+        "caption": "Company qualification / n8n workflow",
+        "source": "assets/outreach-company-qualification.png"
+      },
+      "links": [
+        [
+          "Explore GitHub",
+          "https://github.com/gautax/ai-job-outreach-platform",
+          "github"
+        ],
+        [
+          "Watch demo",
+          "https://youtu.be/knn3NYxtOrQ",
+          "video"
+        ]
+      ],
+      "stack": [
+        [
+          "n8n",
+          "Twelve workflows coordinate discovery, qualification, contact research and outreach. Conditional routing and validated state changes keep drafting separate from approval to send."
+        ],
+        [
+          "FastAPI",
+          "A dedicated Scrapling service exposes discovery and article-detail endpoints, with bounded pagination, URL validation and structured results for n8n."
+        ],
+        [
+          "Vertex AI",
+          "Model nodes analyze company fit, extract contact evidence and generate outreach drafts. Structured outputs and validation constrain unsupported claims."
+        ],
+        [
+          "Streamlit",
+          "Five dashboard views support opportunity review, manual contacts, editable drafts, follow-ups and replies through authenticated webhooks."
+        ],
+        [
+          "Google Sheets",
+          "Four datasets store companies, qualifications, opportunities and contact candidates. Bulk reads reduce API calls; normalized keys support historical and same-run deduplication checks."
+        ],
+        [
+          "Gmail API",
+          "The sender rechecks approval, recipient confidence and previous send state. Reply monitoring uses thread IDs and timestamps to update campaign state."
+        ],
+        [
+          "Docker / GCP",
+          "The original deployment isolated n8n, Streamlit and FastAPI on a Google Cloud VM, with Docker networking and private administration through Tailscale."
+        ],
+        [
+          "Brave / Hunter",
+          "Brave Search supplies contact and company evidence. Hunter finds or verifies email addresses before candidates are scored and reviewed."
+        ]
+      ]
+    },
+    "weather": {
+      "title": "24-Hour Weather Forecasting",
+      "category": "Machine learning / Time-series research",
+      "categories": [
+        "ml"
+      ],
+      "description": "A forecasting application that turns station observations into 24 hourly temperature predictions, connecting temporal feature engineering with multi-output XGBoost inference.",
+      "flow": [
+        "Clean data",
+        "Engineer features",
+        "Train & compare",
+        "Forecast 24h"
+      ],
+      "stages": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "evidence": [
+        [
+          "42",
+          "model input features"
+        ],
+        [
+          "24h",
+          "forecast horizon"
+        ]
+      ],
+      "preview": {
+        "kind": "forecast",
+        "label": "Repository forecast sample",
+        "caption": "Predicted temperature / next 24 hours",
+        "source": "https://github.com/gautax/Weather-Forcasting-Using-ML/blob/main/models/sample_output.csv"
+      },
+      "proof": "Repository sample / 24 predicted temperatures",
+      "links": [
+        [
+          "Explore GitHub",
+          "https://github.com/gautax/Weather-Forcasting-Using-ML",
+          "github"
+        ],
+        [
+          "Read article",
+          "https://medium.com/@yahya.menkari/from-raw-weather-station-data-to-24-hour-forecasts-building-an-end-to-end-ai-forecasting-system-c73472605fa1",
+          "article"
+        ]
+      ],
+      "stack": [
+        [
+          "Python",
+          "Research reports 43,000+ station observations. The published application's schema contains 42 model inputs, including cyclical encodings, lags and rolling statistics."
+        ],
+        [
+          "XGBoost",
+          "Benchmarked gradient-boosted trees on engineered weather features against neural forecasting models, then optimized the selected model."
+        ],
+        [
+          "GRU",
+          "Used recurrent models to learn temporal dependencies in weather sequences for 24-hour-ahead temperature prediction."
+        ],
+        [
+          "CNN-LSTM / GRU",
+          "Compared hybrid convolutional-recurrent models that combine local sequence patterns with longer temporal dependencies."
+        ],
+        [
+          "TCN",
+          "Benchmarked temporal convolutional networks as an alternative to recurrent architectures for sequence forecasting."
+        ],
+        [
+          "MAE / RMSE",
+          "Used error metrics to compare forecasting approaches in the research. Reproducible held-out and per-horizon evaluation is not published with the final application's artifacts, so no final-app accuracy score is claimed here."
+        ],
+        [
+          "Flask",
+          "Served the final forecasting application: upload raw or engineered station data, preprocess it, run multi-output XGBoost inference and return a 24-hour forecast for the dashboard."
+        ]
+      ]
+    },
+    "symptom": {
+      "title": "AI-Powered Symptom Checker",
+      "category": "Healthcare AI / Team-built prototype",
+      "categories": [
+        "genai"
+      ],
+      "description": "A team-built medical-information prototype connecting symptom relationships, biomedical semantic search and PubMed literature to a generated response. Not clinically validated.",
+      "flow": [
+        "Extract symptoms",
+        "Graph + vectors",
+        "Retrieve evidence",
+        "Generate reply"
+      ],
+      "stages": [
+        [
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "proof": "Graph + vector + literature retrieval",
+      "evidence": [
+        [
+          "3",
+          "retrieval sources"
+        ],
+        [
+          "768D",
+          "biomedical embeddings"
+        ]
+      ],
+      "preview": {
+        "kind": "retrieval",
+        "label": "System architecture",
+        "caption": "Graph, vectors and literature / one response",
+        "source": "https://github.com/gautax/AI-Powered-Symptom-Checker"
+      },
+      "links": [
+        [
+          "Explore GitHub",
+          "https://github.com/gautax/AI-Powered-Symptom-Checker",
+          "github"
+        ]
+      ],
+      "stack": [
+        [
+          "Neo4j",
+          "Queries symptom and disease relationships through templated Cypher, returning structured candidates for the response pipeline. This repository does not establish fine-tuned Cypher-model inference."
+        ],
+        [
+          "Qdrant",
+          "Created a cosine-similarity collection, stored article payloads and searched for the top biomedical text matches."
+        ],
+        [
+          "SapBERT",
+          "Generated 768-dimensional embeddings with SapBERT-from-PubMedBERT to represent user symptoms and medical article abstracts."
+        ],
+        [
+          "PubMed",
+          "Used Entrez search and batch article retrieval, normalized titles and abstracts, and indexed retrieved evidence in Qdrant."
+        ],
+        [
+          "Gemini",
+          "Combined retrieved graph results, vector matches and PubMed articles into a conversational response based on the supplied context."
+        ],
+        [
+          "Flask",
+          "Exposed a POST chat route with message validation, JSON responses and error handling; the same processing pipeline also supports a CLI."
+        ]
+      ]
+    },
+    "agents": {
+      "title": "Medical AI Assistant with Agents",
+      "category": "Healthcare AI / Multi-agent workflows",
+      "categories": [
+        "genai",
+        "automation"
+      ],
+      "description": "A non-clinical prototype coordinating assessment support, treatment-plan drafting, specialist research and appointment email drafts. No appointments are booked or emails sent.",
+      "flow": [
+        "Patient intake",
+        "Agent tasks",
+        "Referral search",
+        "Report & draft"
+      ],
+      "stages": [
+        [
+          1,
+          2
+        ],
+        [
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "proof": "4 specialist agent roles",
+      "evidence": [
+        [
+          "4",
+          "specialist agent roles"
+        ],
+        [
+          "DOCX",
+          "downloadable reports"
+        ]
+      ],
+      "preview": {
+        "kind": "agents",
+        "label": "Agent architecture",
+        "caption": "Patient context / specialist tasks",
+        "source": "https://github.com/gautax/medical-ai-app-with-agents"
+      },
+      "links": [
+        [
+          "Explore GitHub",
+          "https://github.com/gautax/medical-ai-app-with-agents",
+          "github"
+        ],
+        [
+          "Watch demo",
+          "https://vimeo.com/1091245465?share=copy#t=0",
+          "video"
+        ]
+      ],
+      "stack": [
+        [
+          "CrewAI",
+          "Defined four roles across two sequential crews: diagnosis and treatment, then referral and appointment drafting. Streamlit session state passes context between the user-controlled stages."
+        ],
+        [
+          "Gemini",
+          "Provided the language-model layer for context-aware agent tasks, with role definitions and expected outputs in the prompts."
+        ],
+        [
+          "Streamlit",
+          "Built patient forms, result panels, sidebar navigation and session state so users can move from an assessment to specialist referral."
+        ],
+        [
+          "Serper",
+          "Connected a search tool to support information retrieval and location-based specialist research within the agent workflows."
+        ],
+        [
+          "python-docx",
+          "Generated downloadable Word reports containing patient context, assessment, treatment output and a medical disclaimer."
+        ]
+      ]
+    },
+    "prescription": {
+      "title": "Prescription Reader AI",
+      "category": "Cloud AI / OCR application",
+      "categories": [
+        "cloud"
+      ],
+      "description": "A cloud-OCR prototype matching extracted prescription tokens to a Firestore medication catalog, then translating stored details. Not a validated prescription interpretation system.",
+      "flow": [
+        "Upload image",
+        "Extract text",
+        "Match medication",
+        "Translate results"
+      ],
+      "stages": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          0
+        ],
+        [
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "proof": "OCR to multilingual medication details",
+      "evidence": [
+        [
+          "OCR",
+          "prescription text"
+        ],
+        [
+          "6",
+          "translation languages"
+        ]
+      ],
+      "preview": {
+        "kind": "document",
+        "label": "Processing architecture",
+        "caption": "Image input / translated medication details",
+        "source": "https://github.com/gautax/cloud-deployment-app"
+      },
+      "links": [
+        [
+          "Explore GitHub",
+          "https://github.com/gautax/cloud-deployment-app",
+          "github"
+        ]
+      ],
+      "stack": [
+        [
+          "Cloud Vision",
+          "Submitted uploaded prescription images to Google's OCR service and passed extracted text into the medication-matching workflow."
+        ],
+        [
+          "Firestore",
+          "Loaded medication names, matched extracted tokens and retrieved dosage, conditions and side effects from cloud records."
+        ],
+        [
+          "Cloud Storage",
+          "Uploaded prescription images with unique object names before processing the image through the cloud workflow."
+        ],
+        [
+          "Translate API",
+          "Translated medication details into a selected language, including French, Arabic, Spanish, German, Chinese or Hindi."
+        ],
+        [
+          "Streamlit",
+          "Provided file upload, image preview, language selection, processing progress and result display with error states."
+        ],
+        [
+          "Docker / Cloud Run",
+          "Packaged the Python application in a container and documented image builds and deployment to Google Cloud Run."
+        ]
+      ]
+    },
+    "rag": {
+      "title": "Agentic RAG Exploration",
+      "category": "Generative AI / Notebook exploration",
+      "categories": [
+        "genai"
+      ],
+      "description": "A LlamaIndex notebook exploring how a router chooses between whole-document summaries and vector passage retrieval for one research paper. An exploratory study, not a deployed service.",
+      "flow": [
+        "Load paper",
+        "Build two indexes",
+        "Route question",
+        "Query selected tool"
+      ],
+      "stages": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "proof": "Exploratory notebook / not a deployed service",
+      "evidence": [
+        [
+          "2",
+          "retrieval tools"
+        ],
+        [
+          "1",
+          "included research paper"
+        ]
+      ],
+      "preview": {
+        "kind": "concept",
+        "label": "Retrieval concept",
+        "caption": "Knowledge-enhanced generation / exploration",
+        "source": "https://github.com/gautax/Agentic_RAG"
+      },
+      "links": [
+        [
+          "Explore GitHub",
+          "https://github.com/gautax/Agentic_RAG",
+          "github"
+        ]
+      ],
+      "stack": [
+        [
+          "LlamaIndex",
+          "Chunks the included MetaGPT paper and builds SummaryIndex and VectorStoreIndex paths. RouterQueryEngine coordinates the two query tools."
+        ],
+        [
+          "LLM routing",
+          "LLMSingleSelector chooses a described QueryEngineTool for the question. A broad summary and a specific passage lookup are different retrieval needs; no saved routing benchmark is claimed."
+        ],
+        [
+          "Vector retrieval",
+          "A vector index supports passage-level questions, while the summary index uses tree_summarize for whole-document queries. The notebook configures OpenAI models, not a locally trained retrieval model."
+        ],
+        [
+          "Jupyter",
+          "The saved notebook contains exploratory questions but no recorded answer outputs or routing traces. It is a source-derived study, not evidence of a running production service."
+        ]
+      ]
+    }
+  },
+  "sampleForecast": [
+    25.155895,
+    24.129873,
+    23.669823,
+    22.943052,
+    20.781652,
+    18.901459,
+    16.976904,
+    16.131338,
+    16.236612,
+    15.2522955,
+    14.614417,
+    14.989515,
+    14.504942,
+    14.107281,
+    14.312616,
+    16.721613,
+    19.557991,
+    20.520939,
+    21.201319,
+    22.60783,
+    22.572548,
+    23.022682,
+    23.257122,
+    23.722075
+  ],
+  "caseNotes": {
+    "outreach": [
+      [
+        "The problem",
+        "Company research, contact discovery and email drafting live across disconnected tools. A fully automatic send path would remove the most important review boundary."
+      ],
+      [
+        "The decision",
+        "Separate discovery and drafting from sending. Keep normalized records in Sheets, expose editable drafts in Streamlit, and recheck approval and recipient evidence before Gmail is called."
+      ],
+      [
+        "Scope & trade-off",
+        "A personal engineering project, not a claim of conversion results. Sheets makes state inspectable, with API quotas and consistency to manage. Counts describe repository workflows and views."
+      ]
+    ],
+    "weather": [
+      [
+        "The problem",
+        "Raw weather-station observations need cleaning and temporal context before they can support a useful 24-hour temperature forecast."
+      ],
+      [
+        "The decision",
+        "Engineer lag, rolling and cyclical features, then compare boosted trees with temporal neural networks instead of assuming a more complex model will perform better."
+      ],
+      [
+        "Evidence & scope",
+        "The chart is the first predicted row in the repository sample_output.csv, not live weather or a measured-versus-predicted comparison. Reproducible held-out evaluation is not published with the final app."
+      ]
+    ],
+    "symptom": [
+      [
+        "The problem",
+        "A language model alone cannot supply a trustworthy relationship between symptoms, structured medical knowledge and relevant published literature."
+      ],
+      [
+        "The decision",
+        "Combine Neo4j relationships with SapBERT embeddings in Qdrant and PubMed retrieval, then provide the retrieved context to Gemini. Flask exposes the interaction."
+      ],
+      [
+        "Scope & limitations",
+        "An educational medical-information prototype. Retrieval and generation are not clinical validation, and generated Cypher needs stronger validation before real-world use. Not medical advice."
+      ]
+    ],
+    "agents": [
+      [
+        "The problem",
+        "Patient-context intake, assessment support, referral research and report preparation require different outputs but share the same information."
+      ],
+      [
+        "The decision",
+        "Separate two sequential crews: diagnosis and treatment first; referral and appointment drafting after a user-controlled transition. Keep the interface in Streamlit and export DOCX reports with a disclaimer."
+      ],
+      [
+        "Scope & limitations",
+        "A multi-agent prototype, not a clinical service. Specialist search and appointment text are assistance and drafts, not verified referrals or booked appointments."
+      ]
+    ],
+    "prescription": [
+      [
+        "The problem",
+        "A prescription image is not directly searchable, and medication information may need to be understood in another language."
+      ],
+      [
+        "The decision",
+        "Separate image storage, OCR, medication lookup and translation into cloud services, with a Streamlit interface and a containerized application."
+      ],
+      [
+        "Scope & limitations",
+        "A cloud application prototype. OCR and token matching can be wrong; translation is not medical verification. No claim of validated prescription interpretation or production deployment."
+      ]
+    ],
+    "rag": [
+      [
+        "The question",
+        "How can an application use retrieval and tools to ground model responses in external knowledge instead of relying only on model memory?"
+      ],
+      [
+        "The approach",
+        "Use LlamaIndex to index one research paper for both whole-document summaries and vector passage retrieval. An LLM selector routes a question to one of the two query tools."
+      ],
+      [
+        "Scope & limitations",
+        "Exploratory notebook work. No throughput, accuracy, production-readiness or benchmark claims are made. The repository is the evidence."
+      ]
+    ]
+  },
+  "projectDecisions": {
+    "outreach": "Batch reads and normalized state keys help manage API quotas. Approval stays separate from drafting.",
+    "weather": "Separate raw and engineered input modes, then align both to one published 42-feature schema.",
+    "symptom": "Combine graph relationships, biomedical vector retrieval and literature rather than rely on model memory alone.",
+    "agents": "Use two sequential crews, with a user-controlled transition between assessment and administrative tasks.",
+    "prescription": "Separate OCR, catalog lookup and translation; keep exact token-matching limitations explicit.",
+    "rag": "Route broad summaries and precise passage questions to different document indexes."
+  },
+  "signalStudies": {
+    "outreach": {
+      "name": "Job outreach",
+      "nodes": [
+        [
+          "Company evidence",
+          "Websites + contact research",
+          "Company and contact research supplies the evidence for qualification, rather than invented personalization."
+        ],
+        [
+          "Human-guided AI",
+          "Qualify, research, draft",
+          "Model-assisted research and drafting, with separate checks before an email can be sent."
+        ],
+        [
+          "Reviewed outreach",
+          "Explicit approval before send",
+          "The send workflow rechecks approval, recipient evidence and prior send state before using Gmail."
+        ]
+      ]
+    },
+    "weather": {
+      "name": "Weather forecasting",
+      "nodes": [
+        [
+          "Station observations",
+          "Hourly weather-station data",
+          "The research reports 43,000+ weather-station observations. The published application prepares uploaded files for inference."
+        ],
+        [
+          "Temporal features",
+          "42 published model inputs",
+          "Lag, rolling and cyclical features provide temporal context. The final application uses a multi-output XGBoost model."
+        ],
+        [
+          "24-hour forecast",
+          "Multi-output prediction",
+          "The forecasting application returns the next 24 hourly temperature predictions. Explore the real sample below."
+        ]
+      ]
+    },
+    "symptom": {
+      "name": "Symptom checker",
+      "nodes": [
+        [
+          "A symptom question",
+          "Natural-language input",
+          "A user question is processed into symptoms and retrieval queries. This is a medical-information prototype, not clinical advice."
+        ],
+        [
+          "Connected evidence",
+          "Graph + vectors + literature",
+          "Neo4j relationships, Qdrant semantic matches and PubMed literature supply different kinds of context."
+        ],
+        [
+          "Contextual response",
+          "Gemini + retrieved sources",
+          "Retrieved context informs the generated response. It does not establish a validated diagnosis or clinical reliability."
+        ]
+      ]
+    }
+  },
+  "sections": {
+    "expertise": "02 / Capabilities The connections are the craft. From raw data to a working application. Python at the core. Context in every choice. 01 Applied AI & retrieval Make external knowledge useful to a model. RAG / Neo4j / Qdrant + Connect graph relationships, semantic search and source literature. Coordinate LLM tasks with explicit context and structured outputs. RAG Agentic AI Gemini Vertex AI CrewAI Hugging Face LlamaIndex Semantic Search Knowledge Graphs Cypher / graph querying Neo4j Qdrant FAISS See it in a project 02 Machine learning & forecasting Build, compare, evaluate. Then make it usable. XGBoost / GRU / TCN + Prepare time-series data, engineer temporal features and benchmark statistical, tree-based and neural approaches. Scikit-learn XGBoost ARIMA / SARIMA LSTM / GRU CNN-LSTM / CNN-GRU TCN Feature Engineering MAE / RMSE Explore the forecasting study 03 Intelligent automation Connect services. Keep people in control. n8n / FastAPI / Streamlit + Build stateful workflows with authenticated webhooks, deduplication, review gates and practical interfaces around the automation. Python n8n Streamlit FastAPI Flask REST APIs Authenticated Webhooks Human-in-the-Loop Idempotency Deduplication State Management Structured LLM Outputs API Rate Limits Web Scraping Gmail API Google Sheets API Brave Search API Hunter API OCR DOCX Reports Inside the outreach platform 04 Data & application engineering The foundations behind the intelligence. SQL / Docker / Google Cloud + Work with relational, document and cloud data, containerize applications, and connect services through maintainable interfaces. SQL / MySQL MongoDB Firestore Google Cloud Cloud Run Cloud Storage Docker Git Power BI Java C HTML / CSS / JavaScript Explore the cloud application",
+    "about": "03 / The person behind the systems A research mindset. A builder's approach. Morocco ↔ Bulgaria Yahya Menkari AI & Big Data Engineer My work sits between research and implementation: understanding the data, testing the approach, and building the application around it. Arabic Native French Bilingual English B2+ Research / Bulgaria Feb - Jun 2026 Machine Learning Research Intern Technical University of Sofia Built a 24-hour forecasting pipeline from 43,000+ hourly observations. Engineered temporal features and compared boosted trees with recurrent and convolutional neural models. Explore the research Research / Morocco Jul - Sep 2024 AI Research Intern Archipel Cognitive Researched RAG architectures for social-media retrieval, built an X/Twitter extraction workflow, and investigated CDC-based streaming retrieval and incremental vector updates. Education 2021 - 2026 M.Eng. Computer Science, Big Data & AI International University of Rabat, Morocco Exchange in IT for Business Management Technical University of Sofia, 2025 - 2026. ATS resume Visual resume",
+    "contact": "04 / Let's connect Open to AI & ML opportunities Have a complex problem in mind? yahya.menkari.ai@gmail.com For freelance collaborations Find me on Upwork GitHub LinkedIn Medium Good work starts with a conversation."
+  },
+  "assets": {
+    "assets/favicon.svg": "2193b88bc9626babb63c76adb55949b26e956abc2fcb50da56fdd099a7c8e9dd",
+    "assets/fonts/ibm-plex-mono-latin.woff2": "7ced53420784c93cecccb7c27237594f0e41e5a7990581565f0aef8eda9e9d2f",
+    "assets/fonts/IBM-PLEX-MONO-LICENSE.txt": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+    "assets/fonts/space-grotesk-latin.woff2": "0640890476fc1198ab4de571fb658de443c4d85b66466ec09534a8737ab1ce9d",
+    "assets/fonts/SPACE-GROTESK-LICENSE.txt": "564ce565c371c5e5bbf286006565a7c9aa55a9f56e7ca58d56e05d649dd61a72",
+    "assets/outreach-company-qualification.png": "055529723465e433669ab1dbb81052d4fc748c2377de41428d7a22c1825be30b",
+    "assets/outreach-workflow.webp": "ab16c7ec2c6b4f1e391d7df7e54b0fe77c461aa4f756f3b79efe146653284d40",
+    "assets/portrait-160.webp": "525f25a1bdbc4cb02665063f32b8c7a590e775bc613f90b26d607e38f9c62499",
+    "assets/portrait-640.webp": "7d80242bc568078b40be7184201185616773728a22536c0cfe2564b2f15f4c90",
+    "assets/profile-pic.png": "bcbd4fa158b9f6b641c2b1e4e69f68bd813efd3f1d8f0222070bf20faf4ef1f7",
+    "assets/YahyaMenkari-CV-2026-ATS.pdf": "1112801764531e5c486b360a2b193eb9e6f3bdc45662cf78c2167e47eca5e6bf",
+    "assets/YahyaMenkari-CV-2026.pdf": "80684cd55b4c1e5f75f1d94a8279c7bd34e974639651c3f0102a8fc180ebed48"
+  }
+}

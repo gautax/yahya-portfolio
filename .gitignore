@@ -1,0 +1,8 @@
+qa/artifacts/
+qa/design-review/
+node_modules/
+dist/
+.prerender/
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
