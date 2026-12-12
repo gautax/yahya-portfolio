@@ -10,6 +10,7 @@ import {
 } from "./components/StaticSections.tsx";
 import { isProjectId, type ProjectId } from "./data/types.ts";
 import { useMediaQuery } from "./hooks/useMediaQuery.ts";
+import { useProjectTransition } from "./hooks/useProjectTransition.ts";
 import { explorerReducer, initialExplorerState } from "./state/explorer.ts";
 import { Header } from "./field/Header.tsx";
 import { CaseStudy } from "./studio/Work.tsx";
@@ -22,18 +23,26 @@ export function App() {
   const [state, dispatch] = useReducer(explorerReducer, initialExplorerState);
   const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
   const opener = useRef<HTMLElement | null>(null);
+  const cover = useRef<HTMLElement | null>(null);
+  const activeCase = useRef<ProjectId | null>(null);
+  const { run: transition, cancel: cancelTransition } = useProjectTransition();
+  const setCase = useCallback((id: ProjectId | null) => {
+    activeCase.current = id;
+    setOpen(id);
+  }, []);
   useEffect(() => {
     const restore = () => {
       const value = new URL(location.href).searchParams.get("project");
       const id = isProjectId(value) ? value : null;
       if (id) dispatch({ type: "select-project", id, resetFilter: true });
-      setOpen(id);
+      cancelTransition(activeCase.current === id);
+      setCase(id);
     };
     restore();
     setEnhanced(true);
     window.addEventListener("popstate", restore);
     return () => window.removeEventListener("popstate", restore);
-  }, []);
+  }, [cancelTransition, setCase]);
   useEffect(() => {
     if (!enhanced) return;
     document.documentElement.dataset.enhanced = "true";
@@ -42,52 +51,76 @@ export function App() {
     };
   }, [enhanced]);
 
-  const navigate: ProjectNavigate = useCallback((event, id) => {
-    if (
-      event.button !== 0 ||
-      event.ctrlKey ||
-      event.metaKey ||
-      event.shiftKey ||
-      event.altKey
-    )
-      return;
-    event.preventDefault();
-    opener.current = event.currentTarget;
-    const url = new URL(location.href);
-    url.searchParams.set("project", id);
-    url.hash = "projects";
-    history.pushState({ portfolioCase: true }, "", url);
-    flushSync(() => {
-      dispatch({ type: "select-project", id, resetFilter: true });
-      setOpen(id);
-    });
-  }, []);
+  const navigate: ProjectNavigate = useCallback(
+    (event, id) => {
+      if (
+        event.button !== 0 ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
+      event.preventDefault();
+      opener.current = event.currentTarget;
+      const url = new URL(location.href);
+      url.searchParams.set("project", id);
+      url.hash = "projects";
+      history.pushState({ portfolioCase: true }, "", url);
+      const link = event.currentTarget;
+      cover.current =
+        link.closest<HTMLElement>(".workbench-card, .gallery-artwork") ??
+        link
+          .closest(".gallery-project")
+          ?.querySelector<HTMLElement>(".gallery-artwork") ??
+        null;
+      transition(cover.current, document.getElementById("case-study"), () => {
+        flushSync(() => {
+          dispatch({ type: "select-project", id, resetFilter: true });
+          setCase(id);
+        });
+      });
+    },
+    [setCase, transition],
+  );
   const close = useCallback(() => {
     if (open === null) return;
-    setOpen(null);
-    if (history.state?.portfolioCase) history.back();
-    else {
+    transition(
+      document.getElementById("case-study"),
+      cover.current,
+      () => {
+        flushSync(() => setCase(null));
+        if (history.state?.portfolioCase) history.back();
+        else {
+          const url = new URL(location.href);
+          url.searchParams.delete("project");
+          history.replaceState(null, "", url);
+        }
+        requestAnimationFrame(() => {
+          const target = opener.current?.isConnected
+            ? opener.current
+            : document.querySelector<HTMLElement>("#projects h2");
+          target?.focus({ preventScroll: true });
+        });
+      },
+      true,
+    );
+  }, [open, setCase, transition]);
+  const next = useCallback(
+    (id: ProjectId) => {
+      cancelTransition();
+      cover.current = null;
       const url = new URL(location.href);
-      url.searchParams.delete("project");
-      history.replaceState(null, "", url);
-    }
-    requestAnimationFrame(() => {
-      const target = opener.current?.isConnected
-        ? opener.current
-        : document.querySelector<HTMLElement>("#projects h2");
-      target?.focus({ preventScroll: true });
-    });
-  }, [open]);
-  const next = useCallback((id: ProjectId) => {
-    const url = new URL(location.href);
-    url.searchParams.set("project", id);
-    history.replaceState(history.state, "", url);
-    flushSync(() => {
-      dispatch({ type: "select-project", id, resetFilter: true });
-      setOpen(id);
-    });
-    document.getElementById("project-title")?.focus({ preventScroll: true });
-  }, []);
+      url.searchParams.set("project", id);
+      history.replaceState(history.state, "", url);
+      flushSync(() => {
+        dispatch({ type: "select-project", id, resetFilter: true });
+        setCase(id);
+      });
+      document.getElementById("project-title")?.focus({ preventScroll: true });
+    },
+    [cancelTransition, setCase],
+  );
   return (
     <>
       <Symbols />

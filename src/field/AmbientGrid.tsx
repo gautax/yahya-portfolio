@@ -54,7 +54,7 @@ export function AmbientGrid({
           dotSize={2}
           gap={24}
           baseColor={dark ? "#858880" : "#81867e"}
-          activeColor="#ee334f"
+          activeColor={dark ? "#cde79d" : "#526a2d"}
           opacity={dark ? 0.35 : 0.3}
           proximity={130}
           strength={0.35}

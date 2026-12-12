@@ -11,6 +11,10 @@ They have now given full autonomous creative control. Electric Index replaces
 both visual directions: expressive, work-first, tactile and playful. The owner
 likes this identity and requests a scoped refinement: remove X-ray, put the
 physical cards directly on the homepage and add a quiet React Bits background.
+That work is approved visually. The latest refinement replaces uncomfortable
+red, especially the contact ending, with a calmer moss/lime palette. Research
+free plugins and interaction techniques and implement a coherent, memorable
+improvement for recruiters/clients without replacing the liked layout again.
 Do not redesign the established world again. Primary
 acceptance remains visual quality and an engaging experience, not feature count.
 
@@ -26,4 +30,5 @@ No paid services, credentials, backend, push or public deployment.
 
 Recovery: 5c492c6 (baseline/systems-atlas-react), 1c3c217 (baseline/aperture-lab).
 Liked version: 0fba9c9 (baseline/electric-index). Work branch:
-refine/inline-projects. Original images/PDFs stay byte-identical.
+refine/lime-transitions. The inline version is protected at d4a8a3c
+(baseline/inline-projects). Original images/PDFs stay byte-identical.

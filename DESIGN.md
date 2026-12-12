@@ -4,7 +4,7 @@
 
 The owner rejected Aperture Lab as dated and gave full creative control. This
 world replaces it, rather than applying another polish pass. An expressive,
-work-first editorial portfolio: ink, white space, cherry red, tactile project
+work-first editorial portfolio: ink, white space, moss/lime, tactile project
 prints and hands-on project exploration. Personal, curious and
 approachable without pretending to be a large agency.
 
@@ -19,7 +19,7 @@ approachable without pretending to be a large agency.
   Their subjects are the actual workflow, forecast and retrieval/application
   architectures. No fabricated screenshots, patient answers or live AI claims.
 - A contrasting ink capability chapter, a white portrait/research chronology,
-  then a cherry-red contact close. No repeated boxed section architecture.
+  then a soft lime contact close. No repeated boxed section architecture.
 
 ## Signature Interactions
 
@@ -38,9 +38,16 @@ ground behind the opening composition, not behind the long reading chapters.
 No intro wave, click shockwave, glow, constant ambient loop or neon. Static dots
 paint immediately. Fine-pointer movement progressively activates WebGL, keeping
 shader startup out of the initial load; touch-only devices keep the quiet still.
-It idles when settled and shares the pause control. Themes use muted gray/red dots.
+It idles when settled and shares the pause control. Themes use muted gray/moss dots.
 Reduced motion, missing WebGL/chunks and context loss retain static CSS dots.
 Case-study architectures and click-locked tool explanations are unchanged.
+Selecting a visible project print uses a native shared-element transition into
+the case study (480ms); closing folds toward the originating print (320ms).
+Only a user action triggers it. The dialog, focus handling and URLs remain real.
+No whole-page crossfade or ghosted underlying text: the snapshot pair has an
+opaque paper ground. Reduced motion, offscreen origins and unsupported browsers
+use immediate updates. Back/Forward, rapid Escape and interrupted snapshots must
+not reopen a dismissed case or leave view-transition names behind.
 No sound, cursor replacement, scroll hijack, autoplay video or random popup.
 
 The only page entrance is the two-line headline's authored masked movement.
@@ -53,8 +60,11 @@ Display: self-hosted Bricolage Grotesque 700, licensed OFL. Body: existing
 Manrope. Two active typefaces, zero negative tracking, bounded sizes at explicit
 breakpoints. The original fonts remain available as preserved assets.
 
-Ground/ink: #fafafa / #20211f. Signature red: #ee334f.
-Project grounds: cherry, sky, pale green, ink, pink, yellow. Color distinguishes
+Ground/ink: #fafafa / #20211f. Accent: moss #526a2d in light mode, lime #cde79d
+in dark mode, with separate contrasting on-accent ink. Contact: soft #deedb4
+with #20291b text and a local darker focus accent. The forest #285243 outreach
+cover replaces saturated red; source capture pixels remain unchanged.
+Project grounds: forest, sky, pale green, ink, pink, yellow. Color distinguishes
 six subjects, not unrelated effects.
 Dark mode changes paper/ink without recoloring source captures or project art.
 
@@ -76,5 +86,5 @@ base and public URL. There is no backend, paid service, key, runtime font CDN or
 remote model call. The old Three.js hero is not in the production module graph;
 its source/assets remain available in Git and the historical concept archive.
 
-Recovery: baseline/electric-index at 0fba9c9 preserves the liked version.
-Refinement branch: refine/inline-projects. No remote publication without approval.
+Recovery: baseline/inline-projects at d4a8a3c preserves the liked version.
+Refinement branch: refine/lime-transitions. No remote publication without approval.

@@ -3,6 +3,8 @@
 An expressive, work-first AI engineering portfolio. Six source-grounded project
 prints form an inline, physical project playground and asymmetric gallery.
 Matter.js handles the cards; a quiet React Bits Dot Grid responds to the pointer.
+Moss/lime accents replace the saturated red. Visible project prints unfold into
+their case studies using native shared-element transitions, with instant fallbacks.
 
 React, Vite and TypeScript produce prerendered static HTML. No backend, API
 keys, paid service, runtime CDN, analytics or remote AI call.
@@ -44,6 +46,8 @@ deployable. The source HTML and `.prerender/` are not production servers.
 - `src/components/`: common previews, icons, professional profile and contacts.
 - `src/data/`: immutable typed project facts, stack explanations and notes.
 - `src/state/explorer.ts`: tested project/filter/tool/forecast transitions.
+- `src/hooks/useProjectTransition.ts`: interruptible native snapshot transitions,
+  reduced-motion/unsupported-browser fallbacks and cleanup.
 - `styles.css`: Electric Index typography, palette, responsive/theme/print rules.
 - `tests/field-qa.cjs`: current production Playwright suite.
 - `scripts/`: static rendering, preservation checks and historical capture tools.
@@ -70,6 +74,7 @@ node scripts/smoke-development.mjs
 npm run preview
 # In another terminal, with source/assets/config/tests unchanged:
 npm run test:e2e
+node tests/lime-qa.cjs
 npm audit
 ```
 
@@ -93,9 +98,10 @@ Public URL: https://gautax.github.io/yahya-portfolio/
 Vite base: `/yahya-portfolio/`. All original PDF/PNG URLs are unchanged.
 
 Git preserves Systems Atlas at `5c492c6` (`baseline/systems-atlas-react`) and
-Aperture Lab at `1c3c217` (`baseline/aperture-lab`). Current work is isolated on
-`refine/inline-projects`; `baseline/electric-index` protects the liked version
-at `0fba9c9`. `main` still holds the initial baseline. There is no
+Aperture Lab at `1c3c217` (`baseline/aperture-lab`).
+`baseline/electric-index` protects the liked version
+at `0fba9c9`. `baseline/inline-projects` protects `d4a8a3c`; current work is
+`refine/lime-transitions`. `main` still holds the initial baseline. There is no
 configured remote, push, dispatched workflow or changed Pages setting.
 
 **No deployment before explicit owner approval.** The Pages workflow remains
@@ -105,6 +111,7 @@ to a published branch/folder. Follow [Deployment](docs/MIGRATION-DEPLOYMENT.md)
 only after approval.
 
 Current visual system: [Design](DESIGN.md). Delivery/evidence:
-[Inline Refinement](docs/INLINE-REFINEMENT.md). [Electric Index](docs/ELECTRIC-INDEX.md)
-records the pre-refinement baseline. Earlier studio/migration reports are
+[Lime Refinement](docs/LIME-REFINEMENT.md). [Inline Refinement](docs/INLINE-REFINEMENT.md)
+and [Electric Index](docs/ELECTRIC-INDEX.md)
+record the pre-refinement baselines. Earlier studio/migration reports are
 historical and their scores/screenshots do not describe the current build.

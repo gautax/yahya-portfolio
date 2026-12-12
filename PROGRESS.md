@@ -1,6 +1,24 @@
 # Portfolio Transformation Progress
 
-## Inline Refinement (Current)
+## Lime And Spatial Continuity (Current)
+
+- [x] Protect the liked inline version at d4a8a3c / baseline/inline-projects.
+- [x] Research plugin directory, React Bits, Motion live demos and native View Transitions.
+- [x] Replace red contact band and accents with accessible moss/lime; forest outreach cover.
+- [x] Implement source-aware opening/closing transitions without a new dependency.
+- [x] Test native snapshots, rapid Escape, browser history, focus and instant fallbacks.
+- [x] Final frozen regression: 104 passed, 0 failed, 72 screenshots at six widths.
+- [x] Strict types, 20 unit tests and all 12 transition/color/accessibility result groups pass.
+- [x] Independent captured-motion verdict: ship at captured scope; shadow fix resolved.
+- [x] Final isolated Lighthouse: 100/100/100/100 on mobile and desktop.
+- [x] Finalize research notes, before/after review and both-theme mobile screenshots.
+
+Frozen run: 2026-12-12T00-59-31-987Z-qa. Current delivery:
+docs/LIME-REFINEMENT.md. Review: qa/artifacts/lime-refinement/index.html.
+
+Local branch: refine/lime-transitions. No push or public deployment.
+
+## Inline Refinement (Previous Baseline)
 
 Owner likes Electric Index and asks to remove X-ray, expose the physical cards
 on the homepage without Play, and add a pleasant React Bits background.
