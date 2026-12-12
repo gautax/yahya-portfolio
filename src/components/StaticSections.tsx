@@ -87,7 +87,7 @@ export function Capabilities({ onProjectNavigate }: ProjectNavigationProps) {
         <div className="section-heading reveal">
           <div>
             <p className="eyebrow"><span>02 /</span> Capabilities</p>
-            <h2>The connections<br /><span className="muted">are the craft.</span></h2>
+            <h2>Skills &<br /><span className="muted">Expertise.</span></h2>
           </div>
           <p>From raw data to a working application.<br className="desktop-break" /> Python at the core. Context in every choice.</p>
         </div>
@@ -124,7 +124,7 @@ export function About({ onProjectNavigate }: ProjectNavigationProps) {
         <div className="section-heading reveal">
           <div>
             <p className="eyebrow"><span>03 /</span> The person behind the systems</p>
-            <h2>A research mindset.<br /><span className="muted">A builder's approach.</span></h2>
+            <h2>Experience &<br /><span className="muted">Education.</span></h2>
           </div>
           <span className="about-coordinate">Morocco <span aria-hidden="true">&harr;</span> Bulgaria</span>
         </div>

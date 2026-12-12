@@ -2,6 +2,11 @@
 
 ## Publication Hold
 
+The owner approved this release on 2026-12-12, conditional on the final diagram
+and heading updates being completed and checked. The cutover below is authorized
+for this release. Future deployments still require fresh explicit approval.
+Release details: [Release 2026](RELEASE-2026.md).
+
 Public deployment requires explicit owner approval. Adding this workflow does
 not grant that approval. Do not dispatch it, publish, push, modify repository
 settings, or request tokens as part of preparing or testing this migration.
@@ -11,8 +16,10 @@ requested protection with Git: local commit `5c492c6` and tag
 protected at `1c3c217` (`baseline/aperture-lab`). The liked Electric Index is
 protected at `0fba9c9` (`baseline/electric-index`); current refinement work is on
 `refine/lime-transitions`, with `d4a8a3c` protected as `baseline/inline-projects`.
-No remote is configured and nothing was pushed. This local
-backup is not a remote checkout or authorization to deploy.
+Remote `origin` now points to the existing repository. Its published `main`
+revision is `c431e522d4e38117f4af9e34a8eb887050c9b188`, protected as
+`backup/pre-react-c431e52`. All four remote assets match the local originals,
+including both CVs. The release retains that history without a force-push.
 
 The repository remains `gautax/yahya-portfolio`. The existing public URL remains
 [https://gautax.github.io/yahya-portfolio/](https://gautax.github.io/yahya-portfolio/).
@@ -28,7 +35,10 @@ independent of this workflow's approval guard. Pushing or merging the migrated
 source into that published location could replace the working site with raw
 Vite source before approval, even though this workflow has no push trigger.
 
-Remote Pages settings have not been inspected or changed during this migration.
+The release preflight verified that Pages currently publishes `main` `/` using
+the legacy build source. The authorized cutover selects GitHub Actions before
+pushing the React source. Existing URL, environment protections and domain
+settings are preserved.
 Keep any existing published branch/folder intact while reviewing the migration
 locally or in a non-published location. The React migration needs a Vite build;
 only the generated static `dist/` output is deployable. Earlier build-free

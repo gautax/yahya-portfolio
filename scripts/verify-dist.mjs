@@ -7,6 +7,7 @@ import { parse } from 'parse5';
 const root = resolve('dist');
 const html = await readFile(resolve(root, 'index.html'), 'utf8');
 const fixture = JSON.parse(await readFile('tests/fixtures/portfolio-baseline.json', 'utf8'));
+const presentation = JSON.parse(await readFile('tests/fixtures/release-presentation.json', 'utf8'));
 const canonical = 'https://gautax.github.io/yahya-portfolio/';
 const base = '/yahya-portfolio/';
 const elements = [];
@@ -34,7 +35,9 @@ for (const name of ['YahyaMenkari-CV-2026-ATS.pdf', 'YahyaMenkari-CV-2026.pdf'])
 for (const [id, expected] of Object.entries(fixture.sections)) {
   const section = elements.find((node) => attr(node, 'id') === id);
   assert.ok(section, `Missing professional section ${id}`);
-  assert.equal(normalize(text(section)), expected, `Professional content changed: ${id}`);
+  const heading = presentation.sectionHeadings[id];
+  const approvedText = heading ? expected.replace(heading.before, heading.after) : expected;
+  assert.equal(normalize(text(section)), approvedText, `Professional content changed: ${id}`);
 }
 for (const element of elements) {
   if (element.tagName === 'link' && !['stylesheet', 'icon', 'preload', 'modulepreload'].includes(attr(element, 'rel'))) continue;
@@ -52,4 +55,8 @@ for (const [file, expected] of Object.entries(fixture.assets)) {
   assert.equal(createHash('sha256').update(bytes).digest('hex'), expected, `Original asset changed: ${file}`);
 }
 await access(resolve(root, '.nojekyll'));
+for (const image of presentation.diagrams) {
+  const bytes = await readFile(resolve(root, image.file));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), image.sha256, `Diagram changed: ${image.file}`);
+}
 console.log(`Verified pre-rendered HTML, Pages paths, professional content, links and ${Object.keys(fixture.assets).length} unchanged assets.`);

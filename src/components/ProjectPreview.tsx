@@ -52,10 +52,10 @@ export function ProjectPreview({ project, toolIndex, hour, onHourChange, modal =
   project: Project; toolIndex: number; hour: number; onHourChange: (hour: number) => void; modal?: boolean; onExpand?: MouseEventHandler<HTMLButtonElement>; enhanced?: boolean; instanceId?: string;
 }) {
   const id = instanceId ?? (modal ? 'dialog-preview' : 'project-preview');
-  const image = <img src={assetUrl('outreach-workflow.webp')} alt="Actual n8n company qualification workflow with website scanning and career page routing" width="1309" height="466" loading="lazy" decoding="async" />;
+  const image = <img src={previewSource(project.preview.source)} alt="Outreach system data flow: article discovery, company qualification, opportunity creation, contact research, human-reviewed sending and reply follow-up, with shared Google Sheets storage" width="829" height="453" loading="lazy" decoding="async" />;
   return <div id={id} className={`preview-content${project.preview.kind === 'image' ? ' image-preview' : ''}`}>
     {project.preview.kind === 'image'
-      ? modal || !enhanced ? image : <button type="button" className="workflow-open" aria-label="Inspect the complete company qualification workflow" aria-haspopup="dialog" onClick={onExpand}>{image}</button>
+      ? modal || !enhanced ? image : <button type="button" className="workflow-open" aria-label="Inspect the complete system data flow" aria-haspopup="dialog" onClick={onExpand}>{image}</button>
       : project.preview.kind === 'forecast'
         ? <Forecast id={id} source={project.preview.source} hour={hour} onHourChange={onHourChange} />
         : <Diagram project={project} active={project.stages[toolIndex] ?? []} />}

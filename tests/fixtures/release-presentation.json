@@ -1,0 +1,32 @@
+{
+  "sectionHeadings": {
+    "expertise": {
+      "before": "The connections are the craft.",
+      "after": "Skills & Expertise."
+    },
+    "about": {
+      "before": "A research mindset. A builder's approach.",
+      "after": "Experience & Education."
+    }
+  },
+  "outreachPreview": {
+    "kind": "image",
+    "label": "System data flow",
+    "caption": "From discovery to reviewed outreach and follow-up",
+    "source": "assets/outreach-data-flow.png"
+  },
+  "diagrams": [
+    {
+      "file": "assets/outreach-system-architecture.png",
+      "width": 787,
+      "height": 563,
+      "sha256": "e1f57d75ffff594744b4c0aa7e46a1aac3c9f17d0b8d7c4e85880d896bd99bf0"
+    },
+    {
+      "file": "assets/outreach-data-flow.png",
+      "width": 829,
+      "height": 453,
+      "sha256": "31115d9b6925cfd1c94fff42750eb5f5d0895d5944228881b0e9df7976bed027"
+    }
+  ]
+}

@@ -1,6 +1,21 @@
 # Portfolio Transformation Progress
 
-## Lime And Spatial Continuity (Current)
+## Approved Public Release (Current)
+
+- [x] Protect the liked lime version as baseline/lime-transitions at cd8d69f.
+- [x] Copy both supplied PNGs unchanged; architecture on outreach cards, data flow in case/preview.
+- [x] Clarify Projects, Skills and Experience headings and navigation; offset anchor jumps.
+- [x] Verify all original asset/CV bytes and all remote asset bytes; preserve original factual fixture.
+- [x] Pass 21 unit/deployment/content tests and 14 targeted desktop/mobile release checks.
+- [x] Verify GitHub access, Pages source, environment branch policy, action SHAs and npm versions.
+- [x] Finish the frozen full regression: 104 passed, 0 failed, 72 screenshots; review final mobile headings and diagrams.
+- [ ] Preserve published Git history, switch Pages to Actions and push without force.
+- [ ] Dispatch the approved build, follow it to completion and verify the public site.
+
+Owner authorized publication after final verification. Original public URL stays:
+https://gautax.github.io/yahya-portfolio/. Previous source: c431e52.
+
+## Lime And Spatial Continuity (Previous Baseline)
 
 - [x] Protect the liked inline version at d4a8a3c / baseline/inline-projects.
 - [x] Research plugin directory, React Bits, Motion live demos and native View Transitions.

@@ -18,6 +18,12 @@ approachable without pretending to be a large agency.
 - Six differently composed project prints, in an asymmetric editorial sequence.
   Their subjects are the actual workflow, forecast and retrieval/application
   architectures. No fabricated screenshots, patient answers or live AI claims.
+- Outreach now uses the owner's complete architecture diagram as its cover;
+  the case study and full-size preview use the supplied data-flow diagram.
+  Both stay uncropped and byte-identical; the older n8n capture remains an asset.
+- Main headings state their contents directly: Selected Projects, Skills &
+  Expertise, Experience & Education. Navigation uses Projects, Skills, Experience.
+  Section jumps leave room for the sticky header.
 - A contrasting ink capability chapter, a white portrait/research chronology,
   then a soft lime contact close. No repeated boxed section architecture.
 
@@ -87,4 +93,5 @@ remote model call. The old Three.js hero is not in the production module graph;
 its source/assets remain available in Git and the historical concept archive.
 
 Recovery: baseline/inline-projects at d4a8a3c preserves the liked version.
-Refinement branch: refine/lime-transitions. No remote publication without approval.
+The owner approved publication after the final diagrams/headings refinement.
+Release branch: release/portfolio-2026. Future publication still requires approval.

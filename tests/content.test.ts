@@ -8,8 +8,12 @@ import { projectIds, isProjectId } from '../src/data/types.ts';
 import { assetUrl, projectUrl } from '../src/lib/urls.ts';
 
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/portfolio-baseline.json', import.meta.url), 'utf8'));
+const presentation = JSON.parse(readFileSync(new URL('./fixtures/release-presentation.json', import.meta.url), 'utf8'));
 test('all project facts, technical explanations and sources survive the migration', () => {
-  assert.deepEqual(projects, fixture.projects);
+  assert.deepEqual(projects, {
+    ...fixture.projects,
+    outreach: { ...fixture.projects.outreach, preview: presentation.outreachPreview },
+  });
   assert.deepEqual(caseNotes, fixture.caseNotes);
   assert.deepEqual(projectDecisions, fixture.projectDecisions);
   assert.deepEqual(signalStudies, fixture.signalStudies);
@@ -36,6 +40,16 @@ test('public asset and project addresses retain the existing Pages base', () => 
   assert.equal(assetUrl('YahyaMenkari-CV-2026.pdf'), '/yahya-portfolio/assets/YahyaMenkari-CV-2026.pdf');
   for (const id of projectIds) assert.equal(projectUrl(id), `/yahya-portfolio/?project=${id}#projects`);
 });
+test('the owner-supplied diagrams retain their exact PNG bytes and dimensions', () => {
+  for (const image of presentation.diagrams) {
+    const bytes = readFileSync(new URL('../' + image.file, import.meta.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), image.sha256);
+    assert.equal(bytes.subarray(1, 4).toString(), 'PNG');
+    assert.equal(bytes.readUInt32BE(16), image.width);
+    assert.equal(bytes.readUInt32BE(20), image.height);
+  }
+});
+
 test('query parameters cannot select unknown or inherited object keys', () => {
   for (const value of [null, undefined, '', '__proto__', 'constructor', 'missing']) assert.equal(isProjectId(value), false);
   for (const value of projectIds) assert.equal(isProjectId(value), true);

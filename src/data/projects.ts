@@ -10,7 +10,7 @@ export const projects = {
     stages: [[0, 1, 2, 3], [0], [1, 2], [3], [1, 3], [3], [0, 1, 2, 3], [2]],
     proof: "12 n8n workflow exports / 5 dashboard views",
     evidence: [["12", "workflow exports"], ["5", "dashboard views"]],
-    preview: { kind: "image", label: "Repository screenshot", caption: "Company qualification / n8n workflow", source: "assets/outreach-company-qualification.png" },
+    preview: { kind: "image", label: "System data flow", caption: "From discovery to reviewed outreach and follow-up", source: "assets/outreach-data-flow.png" },
     links: [
       ["Explore GitHub", "https://github.com/gautax/ai-job-outreach-platform", "github"],
       ["Watch demo", "https://youtu.be/knn3NYxtOrQ", "video"]

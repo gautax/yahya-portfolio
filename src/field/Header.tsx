@@ -53,9 +53,9 @@ export function Header({ enhanced }: { enhanced: boolean }) {
   }
   const links = (
     <>
-      <a href="#projects">Selected work</a>
-      <a href="#expertise">Expertise</a>
-      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#expertise">Skills</a>
+      <a href="#about">Experience</a>
       <a href="#contact">
         Let's talk <Icon name="arrow" />
       </a>

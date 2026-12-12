@@ -21,7 +21,7 @@ const report = {
 };
 const hash = (data) => crypto.createHash("sha256").update(data).digest("hex");
 const clean = (text) => text.replace(/\s+/g, " ").trim();
-let browser, projects, sampleForecast, fixture;
+let browser, projects, sampleForecast, fixture, presentation;
 async function check(name, run) {
   try {
     const detail = await run();
@@ -58,6 +58,9 @@ async function manifest() {
     ".github/workflows/pages.yml",
     "tests/field-qa.cjs",
     "tests/deployment.test.ts",
+    "tests/content.test.ts",
+    "tests/fixtures/portfolio-baseline.json",
+    "tests/fixtures/release-presentation.json",
     ...(await walk("src")),
     ...(await walk("assets")),
     ...(await walk("scripts")),
@@ -165,6 +168,12 @@ async function diagnostics(test) {
       "utf8",
     ),
   );
+  presentation = JSON.parse(
+    await fs.readFile(
+      path.join(ROOT, "tests/fixtures/release-presentation.json"),
+      "utf8",
+    ),
+  );
   browser = await chromium.launch({
     executablePath:
       process.env.PORTFOLIO_QA_CHROME ||
@@ -206,7 +215,8 @@ async function diagnostics(test) {
       }
       assert.ok(
         html.includes("project-poster") &&
-          html.includes("outreach-workflow.webp"),
+          html.includes("outreach-system-architecture.png") &&
+          html.includes("outreach-data-flow.png"),
       );
     },
   );
@@ -249,7 +259,11 @@ async function diagnostics(test) {
             while (w.nextNode()) t += " " + w.currentNode.textContent;
             return t;
           });
-          assert.equal(clean(text), expected, id);
+          const heading = presentation.sectionHeadings[id];
+          const approvedText = heading
+            ? expected.replace(heading.before, heading.after)
+            : expected;
+          assert.equal(clean(text), approvedText, id);
         }
       },
     );
@@ -568,13 +582,13 @@ async function diagnostics(test) {
         async () => {
           await page.locator(".mobile-menu summary").click();
           await page.waitForFunction(
-            () => document.activeElement.textContent.trim() === "Selected work",
+            () => document.activeElement.textContent.trim() === "Projects",
           );
           assert.equal(
             await page.evaluate(() =>
               document.activeElement.textContent.trim(),
             ),
-            "Selected work",
+            "Projects",
           );
           for (let i = 0; i < 8; i++) {
             await page.keyboard.press("Tab");
@@ -734,7 +748,7 @@ async function diagnostics(test) {
         async () => {
           assert.equal(await test.page.locator(".project-poster").count(), 6);
           const artwork = test.page
-            .locator("#workbench .art-workflow-image")
+            .locator("#workbench .art-architecture-image")
             .first();
           await artwork.scrollIntoViewIfNeeded();
           assert.ok(

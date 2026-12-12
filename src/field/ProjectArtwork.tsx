@@ -107,87 +107,17 @@ function Arrowhead({
 }
 
 function OutreachArtwork() {
-  const project = projects.outreach;
   return (
-    <>
-      <Label
-        x={24}
-        y={14}
-        w={472}
-        size={46}
-        weight={700}
-        className="art-display"
-      >
-        Opportunity,
-        <br />
-        engineered.
-      </Label>
-      <Label x={24} y={111} w={296} size={12} weight={700}>
-        {project.evidence[0][0]} workflows / {project.evidence[1].join(" ")}
-      </Label>
-      <Label x={320} y={112} w={176} size={12} align="right">
-        Repository capture
-      </Label>
-      <div
-        className="art-workflow-crop art-motion-image"
-        style={{
-          position: "absolute",
-          left: "4.6154%",
-          top: "33.5%",
-          width: "90.7692%",
-          height: "48%",
-          overflow: "hidden",
-        }}
-      >
-        <img
-          className="art-workflow-image"
-          src={assetUrl("outreach-workflow.webp")}
-          alt=""
-          width={1309}
-          height={466}
-          loading="lazy"
-          decoding="async"
-          draggable={false}
-          style={{
-            position: "absolute",
-            width: "150%",
-            maxWidth: "none",
-            height: "auto",
-            left: "-25%",
-            top: "-13%",
-            display: "block",
-          }}
-        />
-      </div>
-      <Graphic className="art-workflow-rail">
-        <path d="M80 340H443" stroke={ink} strokeWidth="1" />
-        {project.flow.map((stage, index) => (
-          <circle
-            key={stage}
-            cx={80 + index * 121}
-            cy="340"
-            r="3.5"
-            fill={accent}
-          />
-        ))}
-      </Graphic>
-      {project.flow.map((stage, index) => (
-        <Label
-          key={stage}
-          x={24 + index * 121}
-          y={352}
-          w={111}
-          size={12}
-          weight={700}
-          align="center"
-        >
-          {stage}
-        </Label>
-      ))}
-      <Label x={24} y={380} w={472} size={12}>
-        Human approval before every send
-      </Label>
-    </>
+    <img
+      className="art-architecture-image"
+      src={assetUrl("outreach-system-architecture.png")}
+      alt=""
+      width={787}
+      height={563}
+      loading="lazy"
+      decoding="async"
+      draggable={false}
+    />
   );
 }
 
@@ -737,7 +667,7 @@ export function ProjectArtwork({ id, reduced = false }: ProjectArtworkProps) {
     .join("; ");
   const imageDescription =
     id === "outreach"
-      ? " Enlarged crop of the actual n8n company qualification workflow."
+      ? " Complete system architecture diagram showing external sources, FastAPI, n8n orchestration, Streamlit and connected Google Cloud, search, email and storage services."
       : id === "weather"
         ? ` Chart of all ${sampleForecast.length} repository sample temperatures in Celsius, from t+1 to t+24; not live output.`
         : " Source-derived architecture, not application output or patient data.";

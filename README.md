@@ -34,8 +34,10 @@ deployable. The source HTML and `.prerender/` are not production servers.
 
 - `src/field/Header.tsx`: personal signature, navigation, themes and mobile menu.
 - `Hero.tsx`: authored headline, inline project cards and shared motion control.
-- `ProjectArtwork.tsx`: six distinct source-based SVG/HTML prints. The actual
-  n8n capture and all 24 repository forecast values remain inspectable.
+- `ProjectArtwork.tsx`: six source-based prints, including the owner-supplied
+  outreach architecture diagram and all 24 repository forecast values.
+- `src/components/ProjectPreview.tsx`: the supplied outreach data-flow image,
+  forecast controls and source-based project diagrams, with expandable previews.
 - `ProjectPoster.tsx`: clean artwork presentation for the project gallery.
 - `Work.tsx`: asymmetric project gallery, filters and native static disclosures.
 - `Workbench.tsx`: server-rendered cards, lazy-loaded physics, mouse/touch-grip
@@ -75,6 +77,7 @@ npm run preview
 # In another terminal, with source/assets/config/tests unchanged:
 npm run test:e2e
 node tests/lime-qa.cjs
+node tests/release-qa.cjs
 npm audit
 ```
 
@@ -101,16 +104,20 @@ Git preserves Systems Atlas at `5c492c6` (`baseline/systems-atlas-react`) and
 Aperture Lab at `1c3c217` (`baseline/aperture-lab`).
 `baseline/electric-index` protects the liked version
 at `0fba9c9`. `baseline/inline-projects` protects `d4a8a3c`; current work is
-`refine/lime-transitions`. `main` still holds the initial baseline. There is no
-configured remote, push, dispatched workflow or changed Pages setting.
+`release/portfolio-2026`. Remote `origin` is the original GitHub repository.
+The previously published source is protected at `c431e52` with rollback tag
+`backup/pre-react-c431e52`. Existing Git history is retained, without force-push.
 
 **No deployment before explicit owner approval.** The Pages workflow remains
 manual-only with a false-by-default approval input and repository guard.
+The owner approved this release after the final diagrams/headings refinement.
+See [Release](docs/RELEASE-2026.md); future deployments still require approval.
 Branch-based Pages can publish independently: never push the unbuilt Vite entry
 to a published branch/folder. Follow [Deployment](docs/MIGRATION-DEPLOYMENT.md)
 only after approval.
 
-Current visual system: [Design](DESIGN.md). Delivery/evidence:
+Current visual system: [Design](DESIGN.md). Final release:
+[Release](docs/RELEASE-2026.md). Previous refinement evidence:
 [Lime Refinement](docs/LIME-REFINEMENT.md). [Inline Refinement](docs/INLINE-REFINEMENT.md)
 and [Electric Index](docs/ELECTRIC-INDEX.md)
 record the pre-refinement baselines. Earlier studio/migration reports are

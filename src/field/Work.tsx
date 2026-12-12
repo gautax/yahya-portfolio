@@ -46,9 +46,9 @@ export function Work({
     <section id="projects" className="field-work wrap">
       <div className="work-heading">
         <h2 tabIndex={-1}>
-          Less hypothetical.
+          Selected
           <br />
-          <span>More built.</span>
+          <span>Projects.</span>
         </h2>
         <p>
           From research questions to working prototypes.

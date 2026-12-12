@@ -26,9 +26,16 @@ repository samples from captured application UI. No fake product outcomes.
 
 React/Vite/TypeScript and static prerendering remain. Free GitHub Pages,
 `/yahya-portfolio/`, the existing public URL and manual approval workflow stay.
-No paid services, credentials, backend, push or public deployment.
+No paid services, website credentials or backend. The owner now authorizes
+publishing this release after the final outreach diagrams and clear section
+headings are implemented and verified. This is not approval for automatic or
+unreviewed future deployments.
 
 Recovery: 5c492c6 (baseline/systems-atlas-react), 1c3c217 (baseline/aperture-lab).
 Liked version: 0fba9c9 (baseline/electric-index). Work branch:
-refine/lime-transitions. The inline version is protected at d4a8a3c
+release/portfolio-2026. The inline version is protected at d4a8a3c
 (baseline/inline-projects). Original images/PDFs stay byte-identical.
+
+Final scope: supplied system architecture on outreach cards, supplied data flow
+in its case study and expanded preview; literal Projects, Skills and Experience
+navigation and section headings. Existing section anchors remain compatible.

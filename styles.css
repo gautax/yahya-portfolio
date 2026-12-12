@@ -121,6 +121,12 @@ input {
 [hidden] {
   display: none !important;
 }
+#projects,
+#expertise,
+#about,
+#contact {
+  scroll-margin-top: 88px;
+}
 .wrap,
 .container {
   width: min(1376px, calc(100% - 96px));
@@ -632,6 +638,13 @@ input {
   container-type: inline-size;
   pointer-events: none;
   position: relative;
+}
+.art-architecture-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #f3f9fc;
 }
 .art-label {
   font-family: Manrope, sans-serif;
@@ -1238,6 +1251,8 @@ dialog::backdrop {
 }
 .image-preview img {
   width: 100%;
+  max-width: 829px;
+  margin-inline: auto;
   height: auto;
   object-fit: contain;
 }
