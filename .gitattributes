@@ -1,0 +1,2 @@
+# Static assets are checked byte-for-byte on Windows and Linux.
+assets/** -text

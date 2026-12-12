@@ -28,6 +28,10 @@ links, forecast values and original asset hashes still compare exactly.
 
 The four assets in the previously published repository were also compared
 directly against local files, including both CVs; every hash matches.
+`.gitattributes` disables line-ending conversion for static assets, so the same
+strict byte checks work on Windows and on GitHub's Linux runner. The first CI
+attempt exposed this license-file conversion before publication; hash fixtures
+and checks remain unchanged.
 
 ## Verification
 

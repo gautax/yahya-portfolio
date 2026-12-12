@@ -9,8 +9,11 @@
 - [x] Pass 21 unit/deployment/content tests and 14 targeted desktop/mobile release checks.
 - [x] Verify GitHub access, Pages source, environment branch policy, action SHAs and npm versions.
 - [x] Finish the frozen full regression: 104 passed, 0 failed, 72 screenshots; review final mobile headings and diagrams.
-- [ ] Preserve published Git history, switch Pages to Actions and push without force.
+- [x] Preserve published Git history, switch Pages to Actions and push without force.
 - [ ] Dispatch the approved build, follow it to completion and verify the public site.
+
+The first CI attempt caught Git line-ending conversion in original font-license
+assets. Preserve all static asset bytes with `.gitattributes`; do not relax hashes.
 
 Owner authorized publication after final verification. Original public URL stays:
 https://gautax.github.io/yahya-portfolio/. Previous source: c431e52.
